@@ -1,0 +1,17 @@
+{
+  "name": "boutique-cypress",
+  "version": "1.0.0",
+  "description": "Tests Cypress de la Boutique TP",
+  "scripts": {
+    "test": "cypress run",
+    "ouvrir": "cypress open --e2e",
+    "rapide": "cypress run --quiet",
+    "debogage": "cypress run --config-file cypress.debogage.config.js",
+    "site": "node site/server.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "cypress": "^16.7.0",
+    "cypress-mochawesome-reporter": "^5.0.0"
+  }
+}

@@ -1,0 +1,38 @@
+name: Tests Cypress
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read            # le travail lit le code, rien de plus
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # 1. Récupérer le code
+      - uses: actions/checkout@v7
+      # 2. Installer Node.js 24 et garder le cache de npm
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      # 3. Installer les versions exactes de package-lock.json
+      - run: npm ci
+      # 4. Télécharger le programme Cypress s'il manque, puis le vérifier
+      - run: npx cypress install
+      - run: npx cypress verify
+      # 5. Lancer les tests dans Chrome, présent sur cette machine
+      - run: npx cypress run
+      # 6. Garder rapport, captures et vidéos, même si un test échoue
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: resultats-cypress
+          path: |
+            resultats/
+            cypress/screenshots/
+            cypress/videos/
+          retention-days: 14

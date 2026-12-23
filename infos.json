@@ -1,0 +1,95 @@
+{
+  "cle": "cypress",
+  "titre": "Cypress",
+  "sousTitre": "Du premier test à l'intégration continue",
+  "niveau": "Débutant à professionnel",
+  "prerequis": [
+    "Savoir ouvrir un terminal et créer un dossier",
+    "Lire un peu de JavaScript, ou accepter de l'apprendre en route",
+    "Un ordinateur avec Node.js 22, 24 ou 26, Chrome ou Edge, et environ 2 Go libres"
+  ],
+  "acquis": [
+    "Installer Cypress et réparer les pannes d'installation courantes",
+    "Choisir un sélecteur qui résiste aux changements de la page",
+    "Expliquer la file de commandes et savoir ce qui est réessayé",
+    "Écrire des vérifications qui prouvent vraiment quelque chose",
+    "Attendre, modifier ou simuler un appel réseau",
+    "Garder une connexion entre les tests sans les rendre dépendants",
+    "Lire un échec, décider qui a tort et guérir un test instable",
+    "Lancer la suite dans une CI et publier un rapport utile"
+  ],
+  "modules": [
+    {
+      "n": 1,
+      "slug": "comprendre-cypress",
+      "titre": "Comprendre Cypress",
+      "objectif": "Savoir ce que fait Cypress, où s'exécute ton test, et quand choisir cet outil."
+    },
+    {
+      "n": 2,
+      "slug": "installer-premier-test",
+      "titre": "Installer Cypress et réussir un premier test",
+      "objectif": "Installer Cypress sous Windows, lancer un premier test vert, et résoudre les pannes de départ."
+    },
+    {
+      "n": 3,
+      "slug": "selecteurs-requetes",
+      "titre": "Trouver les bons éléments : sélecteurs et requêtes",
+      "objectif": "Choisir un sélecteur qui résiste aux changements, et lire les messages quand Cypress ne trouve rien ou trouve trop."
+    },
+    {
+      "n": 4,
+      "slug": "file-et-reessais",
+      "titre": "La file de commandes et les réessais",
+      "objectif": "Comprendre dans quel ordre Cypress exécute ton code, lire une valeur correctement, et savoir ce qui est réessayé."
+    },
+    {
+      "n": 5,
+      "slug": "actions-assertions",
+      "titre": "Agir et vérifier : actions et assertions",
+      "objectif": "Simuler les gestes d'un utilisateur, écrire des vérifications qui prouvent vraiment quelque chose, et comprendre un clic refusé."
+    },
+    {
+      "n": 6,
+      "slug": "reseau-intercept",
+      "titre": "Maîtriser le réseau avec cy.intercept",
+      "objectif": "Observer, attendre, remplacer ou casser une réponse du serveur, pour tester ce qui est difficile à provoquer."
+    },
+    {
+      "n": 7,
+      "slug": "donnees-fixtures-taches",
+      "titre": "Données de test : fixtures, tâches et secrets",
+      "objectif": "Donner à chaque test des données propres, les ranger au bon endroit, et protéger les mots de passe."
+    },
+    {
+      "n": 8,
+      "slug": "connexion-session",
+      "titre": "Se connecter une seule fois avec cy.session",
+      "objectif": "Garder une connexion entre les tests sans les rendre dépendants, et changer d'origine proprement."
+    },
+    {
+      "n": 9,
+      "slug": "organiser-le-projet",
+      "titre": "Commandes personnalisées et organisation du projet",
+      "objectif": "Ranger son code pour qu'une équipe puisse le lire, le corriger et le faire grandir sans douleur."
+    },
+    {
+      "n": 10,
+      "slug": "api-composants",
+      "titre": "Tester une API et un composant",
+      "objectif": "Descendre sous l'écran avec cy.request, et isoler un bouton ou un champ avec un test de composant."
+    },
+    {
+      "n": 11,
+      "slug": "debogage-tests-instables",
+      "titre": "Déboguer et stabiliser les tests",
+      "objectif": "Lire un échec avec méthode, décider qui a tort, et guérir un test instable au lieu de le relancer."
+    },
+    {
+      "n": 12,
+      "slug": "ci-rapports",
+      "titre": "Intégration continue et rapports",
+      "objectif": "Lancer les tests à chaque changement, publier un rapport que l'équipe lit, et répartir le travail quand la suite grandit."
+    }
+  ]
+}

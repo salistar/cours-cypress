@@ -1,0 +1,3 @@
+// Ce fichier est chargé avant chaque fichier de test.
+import 'cypress-mochawesome-reporter/register';   // relie les captures au rapport HTML
+import './commands';                              // nos propres commandes cy.…
