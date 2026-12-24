@@ -120,12 +120,12 @@ Exemple : attendre 4 produits, même s'ils arrivent après 400 millisecondes.
 
 === schema | Une lecture et sa vérification
 ```mermaid
-flowchart TD
-  A["Lire la page"] --> B{"Condition vraie ?"}
+flowchart LR
+  A["Lire la page"] --> B["Condition vraie ?"]
   B -->|oui| C["Continuer"]
-  B -->|non| D{"Reste-t-il du temps ?"}
+  B -->|non| D["Reste-t-il<br/>du temps ?"]
   D -->|oui| A
-  D -->|non| E["Échec, avec un message"]
+  D -->|non| E["Échec,<br/>avec un message"]
 ```
 @@[A,B,C] La boucle est très simple. Cypress lit la page, puis vérifie la condition. Si elle est vraie, on passe à la suite, immédiatement.
 @@[D,A] Sinon, il reste du temps ? On relit la page, depuis le début de la chaîne. Si la liste a été redessinée entre-temps, Cypress trouve la nouvelle version.

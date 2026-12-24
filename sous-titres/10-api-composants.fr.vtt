@@ -1,0 +1,559 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.340
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.340 --> 00:00:06.860
+Jusqu'ici, on a testé des pages entières.
+
+00:00:06.860 --> 00:00:09.160
+Aujourd'hui, on fait deux pas de côté.
+
+00:00:09.160 --> 00:00:12.220
+On parle directement au serveur, sans aucune page.
+
+00:00:12.220 --> 00:00:15.433
+Puis on teste un simple bouton, sans aucun serveur.
+
+00:00:16.433 --> 00:00:18.789
+Imagine l'application comme une maison.
+
+00:00:19.389 --> 00:00:22.440
+Le test de bout en bout visite toute la maison.
+
+00:00:22.440 --> 00:00:25.020
+Il ouvre la porte, il traverse les pièces.
+
+00:00:25.020 --> 00:00:26.404
+C'est complet, mais c'est long.
+
+00:00:27.004 --> 00:00:30.820
+Le test d'API descend à la cave, voir la chaudière.
+
+00:00:30.820 --> 00:00:34.180
+Pas d'écran, pas de clic. On pose une question au serveur,
+
+00:00:34.180 --> 00:00:35.622
+et on lit sa réponse.
+
+00:00:36.222 --> 00:00:39.860
+Le test de composant pose une seule lampe sur un établi.
+
+00:00:39.860 --> 00:00:42.320
+On l'allume, on l'éteint, on vérifie.
+
+00:00:42.320 --> 00:00:45.420
+Quand quelque chose casse, tu sais immédiatement où.
+
+00:00:45.420 --> 00:00:47.220
+Les trois angles se complètent.
+
+00:00:47.220 --> 00:00:48.874
+Aucun ne remplace les autres.
+
+00:00:49.874 --> 00:00:52.900
+Pour l'API, une seule commande : « cy point request ».
+
+00:00:52.900 --> 00:00:55.980
+Tu l'as déjà croisée pour la connexion rapide.
+
+00:00:56.580 --> 00:00:59.620
+Elle envoie une demande, et te donne la réponse :
+
+00:00:59.620 --> 00:01:02.060
+le code, les en-têtes, et le contenu.
+
+00:01:02.060 --> 00:01:05.800
+Un en-tête, c'est une information technique qui accompagne le message,
+
+00:01:05.800 --> 00:01:07.600
+comme l'étiquette sur un colis.
+
+00:01:07.600 --> 00:01:13.006
+Comme aucune page n'est ouverte, un test d'API dure souvent quelques dizaines de millisecondes.
+
+00:01:14.006 --> 00:01:16.944
+Premier exemple : demander la liste des produits.
+
+00:01:17.543 --> 00:01:20.620
+On appelle l'adresse. Par défaut, c'est une lecture,
+
+00:01:20.620 --> 00:01:23.106
+un GET. La réponse arrive dans « then ».
+
+00:01:23.706 --> 00:01:26.811
+On vérifie le code deux cents, puis le nombre de produits.
+
+00:01:27.411 --> 00:01:29.780
+Et on contrôle le premier produit.
+
+00:01:29.780 --> 00:01:32.900
+Le mot « include » vérifie seulement les champs cités.
+
+00:01:32.900 --> 00:01:35.840
+Si le serveur ajoute demain une couleur ou un poids,
+
+00:01:35.840 --> 00:01:38.600
+le test reste vert. C'est un bon choix :
+
+00:01:38.600 --> 00:01:42.501
+on vérifie ce qui compte pour nous, sans bloquer les évolutions normales.
+
+00:01:43.501 --> 00:01:46.400
+Voici le résultat des deux premiers tests.
+
+00:01:46.400 --> 00:01:51.400
+Un peu plus d'une demi-seconde, dont quatre dixièmes à attendre la lenteur volontaire
+
+00:01:51.400 --> 00:01:52.464
+de notre serveur.
+
+00:01:53.064 --> 00:01:56.760
+Si ces tests échouent alors que les pages s'affichent encore,
+
+00:01:56.760 --> 00:01:58.560
+le problème vient du serveur.
+
+00:01:58.560 --> 00:02:01.780
+À l'inverse, s'ils passent et que la page est cassée,
+
+00:02:01.780 --> 00:02:03.260
+cherche du côté de l'écran.
+
+00:02:03.260 --> 00:02:06.129
+En deux secondes, tu as divisé ton enquête par deux.
+
+00:02:07.129 --> 00:02:08.974
+Deuxième exemple, un refus.
+
+00:02:08.974 --> 00:02:12.994
+Tester les refus est la partie la plus utile d'un test d'API.
+
+00:02:13.594 --> 00:02:15.820
+On passe cette fois un objet complet :
+
+00:02:15.820 --> 00:02:18.803
+la méthode POST, l'adresse et le corps du message.
+
+00:02:19.403 --> 00:02:21.440
+Et voici l'option à connaître.
+
+00:02:21.440 --> 00:02:25.580
+Par défaut, un code quatre cents ou cinq cents fait échouer la commande.
+
+00:02:25.580 --> 00:02:28.858
+Ici, on l'attend, donc on désactive ce comportement.
+
+00:02:29.458 --> 00:02:31.660
+Puis on vérifie le code quatre cent un,
+
+00:02:31.660 --> 00:02:35.880
+et le message exact. « Deep equal » demande l'objet entier.
+
+00:02:35.880 --> 00:02:39.920
+Si un jour le serveur ajoute par erreur un détail sensible,
+
+00:02:39.920 --> 00:02:42.416
+comme « ce compte existe », ce test le verra.
+
+00:02:43.416 --> 00:02:46.180
+Voici ce qui se passe si tu oublies l'option.
+
+00:02:46.180 --> 00:02:47.809
+L'essai a été fait pour de vrai.
+
+00:02:48.409 --> 00:02:50.532
+Le serveur a répondu quatre cent un.
+
+00:02:51.132 --> 00:02:56.393
+Cypress considère que c'est un échec, et il t'explique comment changer ce comportement.
+
+00:02:56.993 --> 00:02:59.580
+Plus bas, il montre aussi la réponse complète.
+
+00:02:59.580 --> 00:03:02.240
+C'est très pratique pour diagnostiquer.
+
+00:03:02.240 --> 00:03:06.180
+Mais attention : ce message affiche également le corps de ta demande,
+
+00:03:06.180 --> 00:03:08.220
+donc un éventuel mot de passe.
+
+00:03:08.220 --> 00:03:10.680
+Dans un rapport partagé, c'est un risque.
+
+00:03:10.680 --> 00:03:12.577
+Utilise toujours des comptes d'essai.
+
+00:03:13.577 --> 00:03:16.660
+Quand on débute, on vérifie seulement le code deux cents.
+
+00:03:16.660 --> 00:03:17.752
+C'est insuffisant.
+
+00:03:18.352 --> 00:03:20.400
+Le code dit si la demande a réussi.
+
+00:03:20.400 --> 00:03:21.363
+C'est la base.
+
+00:03:21.964 --> 00:03:25.940
+Les champs utiles forment un contrat entre le serveur et la page.
+
+00:03:25.940 --> 00:03:28.090
+S'ils changent de nom, la page casse.
+
+00:03:28.690 --> 00:03:32.320
+Un bon message d'erreur aide le développeur qui utilise l'API.
+
+00:03:32.920 --> 00:03:35.380
+Et surtout, vérifie l'effet réel.
+
+00:03:35.380 --> 00:03:39.160
+Après une création, relis la donnée avec un deuxième appel.
+
+00:03:39.160 --> 00:03:42.220
+J'insiste, car certains serveurs répondent « tout va bien »,
+
+00:03:42.220 --> 00:03:43.618
+et n'enregistrent rien.
+
+00:03:44.618 --> 00:03:47.840
+Tu te souviens du danger des fixtures qui vieillissent ?
+
+00:03:47.840 --> 00:03:50.945
+Voici le remède promis : un petit test de contrat.
+
+00:03:51.545 --> 00:03:54.380
+Pour chaque produit, on vérifie les noms des champs.
+
+00:03:54.380 --> 00:03:56.793
+Exactement ces quatre-là, ni plus, ni moins.
+
+00:03:57.393 --> 00:04:00.140
+Puis on vérifie que les valeurs ont du sens.
+
+00:04:00.140 --> 00:04:03.280
+Un prix est positif, un stock n'est jamais négatif.
+
+00:04:03.280 --> 00:04:06.220
+Le deuxième argument donne un nom à la vérification.
+
+00:04:06.220 --> 00:04:08.360
+En cas d'échec, tu liras « prix de Souris »,
+
+00:04:08.360 --> 00:04:10.200
+au lieu d'un nombre perdu.
+
+00:04:10.200 --> 00:04:13.460
+Si le serveur renomme un champ, ce test le dit le jour même,
+
+00:04:13.460 --> 00:04:16.036
+et tu sais que tes fixtures sont à refaire.
+
+00:04:17.036 --> 00:04:20.912
+Un testeur se demande toujours : et si on envoie n'importe quoi ?
+
+00:04:21.512 --> 00:04:24.780
+On annonce du JSON, et on envoie un texte cassé.
+
+00:04:24.780 --> 00:04:27.540
+Aucun écran ne permettrait de faire cela.
+
+00:04:27.540 --> 00:04:29.666
+C'est toute la force d'un test d'API.
+
+00:04:30.266 --> 00:04:32.960
+Le serveur doit répondre quatre cents :
+
+00:04:32.960 --> 00:04:34.780
+ta demande est mal formée.
+
+00:04:34.780 --> 00:04:37.580
+S'il répondait cinq cents, ce serait un défaut.
+
+00:04:37.580 --> 00:04:40.340
+Cela voudrait dire que le serveur a été surpris,
+
+00:04:40.340 --> 00:04:43.240
+et qu'il s'est arrêté au milieu de son travail.
+
+00:04:43.240 --> 00:04:46.694
+Un serveur solide n'est jamais surpris par une mauvaise demande.
+
+00:04:47.694 --> 00:04:51.922
+Il existe un mélange très efficace, que je te conseille d'essayer :
+
+00:04:51.922 --> 00:04:54.347
+préparer par l'API, vérifier à l'écran.
+
+00:04:54.947 --> 00:04:57.940
+Tu veux tester la page de détail d'une commande.
+
+00:04:57.940 --> 00:05:00.520
+Au lieu de remplir un panier et de payer,
+
+00:05:00.520 --> 00:05:02.520
+tu crées la commande par un appel.
+
+00:05:02.520 --> 00:05:04.494
+Le serveur te donne son numéro.
+
+00:05:05.094 --> 00:05:07.720
+Ensuite, tu ouvres directement la bonne page,
+
+00:05:07.720 --> 00:05:10.040
+et tu vérifies ce qu'elle affiche.
+
+00:05:10.040 --> 00:05:12.960
+Le test est court, il touche le vrai serveur,
+
+00:05:12.960 --> 00:05:15.700
+et il échoue pour une seule raison possible.
+
+00:05:15.700 --> 00:05:19.153
+C'est souvent le meilleur rapport entre la vitesse et la confiance.
+
+00:05:20.153 --> 00:05:22.120
+Passons au deuxième sujet.
+
+00:05:22.120 --> 00:05:25.120
+Les sites modernes sont construits avec des composants :
+
+00:05:25.120 --> 00:05:27.200
+des petites pièces réutilisables.
+
+00:05:27.200 --> 00:05:30.594
+Un bouton, un compteur de quantité, une carte produit.
+
+00:05:31.194 --> 00:05:34.180
+Un test de composant affiche une seule de ces pièces,
+
+00:05:34.180 --> 00:05:36.800
+dans un vrai navigateur. Pas de serveur,
+
+00:05:36.800 --> 00:05:38.580
+pas de connexion, pas de menu.
+
+00:05:38.580 --> 00:05:41.440
+Tu choisis les données, tu observes le résultat.
+
+00:05:41.440 --> 00:05:43.940
+Notre boutique n'utilise pas ce genre d'outil,
+
+00:05:43.940 --> 00:05:46.560
+donc les exemples suivants sont des modèles à adapter.
+
+00:05:46.560 --> 00:05:49.323
+Ils n'ont pas été exécutés pour ce cours.
+
+00:05:50.323 --> 00:05:53.320
+Voici à quoi cela ressemble, avec React,
+
+00:05:53.320 --> 00:05:55.560
+une bibliothèque très utilisée.
+
+00:05:55.560 --> 00:05:58.553
+Le composant règle une quantité, entre un et dix.
+
+00:05:59.153 --> 00:06:02.060
+La commande « mount » remplace « visit ».
+
+00:06:02.060 --> 00:06:06.077
+Au lieu d'ouvrir une page, elle pose le composant sur un écran vide.
+
+00:06:06.677 --> 00:06:10.329
+On lui donne un espion, une fausse fonction qui note ses appels.
+
+00:06:10.929 --> 00:06:12.560
+On clique sur « Augmenter ».
+
+00:06:12.560 --> 00:06:14.940
+L'espion doit avoir été appelé une seule fois,
+
+00:06:14.940 --> 00:06:16.283
+avec la valeur deux.
+
+00:06:16.882 --> 00:06:20.760
+Deuxième test : au maximum, le bouton est bloqué.
+
+00:06:20.760 --> 00:06:26.060
+Tu remarques ? Les recherches, les clics et les vérifications sont exactement les mêmes.
+
+00:06:26.060 --> 00:06:28.571
+Tout ce que tu as appris fonctionne ici aussi.
+
+00:06:29.571 --> 00:06:31.932
+La mise en place demande peu de lignes.
+
+00:06:32.532 --> 00:06:37.460
+Dans la configuration, une partie « component » indique la bibliothèque et l'outil qui
+
+00:06:37.460 --> 00:06:40.840
+assemble le code. Ici, React et Vite.
+
+00:06:40.840 --> 00:06:43.520
+Les tests sont rangés à côté des composants :
+
+00:06:43.520 --> 00:06:45.760
+le développeur les voit, donc il les maintient.
+
+00:06:46.360 --> 00:06:48.620
+Et on déclare la commande « mount ».
+
+00:06:48.620 --> 00:06:53.100
+Lance ensuite « cypress open », et choisis « Component Testing ».
+
+00:06:53.100 --> 00:06:55.160
+L'assistant détecte souvent ton projet,
+
+00:06:55.160 --> 00:06:57.220
+et écrit ces fichiers pour toi.
+
+00:06:57.220 --> 00:06:59.383
+C'est la façon la plus sûre de commencer.
+
+00:07:00.383 --> 00:07:03.240
+Quels états faut-il tester dans un composant ?
+
+00:07:03.240 --> 00:07:05.673
+Voici une liste qui marche presque toujours.
+
+00:07:06.273 --> 00:07:11.085
+D'abord le cas normal. Il sert aussi de documentation pour les développeurs.
+
+00:07:11.685 --> 00:07:14.714
+Ensuite les limites. Pour une quantité de un à dix,
+
+00:07:14.714 --> 00:07:18.443
+teste un, dix, et ce qui se passe quand on veut aller plus loin.
+
+00:07:19.043 --> 00:07:22.925
+Puis le vide et l'erreur. Ce sont les états que l'on oublie de dessiner.
+
+00:07:23.525 --> 00:07:26.520
+Un texte très long révèle les mises en page fragiles,
+
+00:07:26.520 --> 00:07:28.011
+surtout sur téléphone.
+
+00:07:28.611 --> 00:07:32.320
+Et enfin le clavier. Certains utilisateurs n'ont pas de souris,
+
+00:07:32.320 --> 00:07:34.066
+ou ne peuvent pas s'en servir.
+
+00:07:35.066 --> 00:07:37.344
+Comment répartir le travail entre les deux ?
+
+00:07:37.944 --> 00:07:40.660
+Le composant est parfait pour les détails.
+
+00:07:40.660 --> 00:07:44.640
+Zéro article, un article, le maximum, un nom très long,
+
+00:07:44.640 --> 00:07:47.460
+une erreur. Dix cas en quelques secondes.
+
+00:07:47.460 --> 00:07:50.726
+Mais il ne sait pas si le serveur accepte vraiment la quantité.
+
+00:07:51.326 --> 00:07:54.160
+Le parcours complet répond à cette question.
+
+00:07:54.160 --> 00:07:56.600
+Il prouve que les pièces sont bien assemblées.
+
+00:07:56.600 --> 00:08:00.060
+Donc : les nombreux cas en bas, dans les composants et les API,
+
+00:08:00.060 --> 00:08:01.820
+et quelques parcours en haut.
+
+00:08:01.820 --> 00:08:04.685
+Tu retrouves la répartition du premier module.
+
+00:08:05.685 --> 00:08:09.341
+Question. Le format d'un prix doit être correct dans dix cas :
+
+00:08:09.341 --> 00:08:12.200
+zéro, les milliers, les centimes, et ainsi de suite.
+
+00:08:12.200 --> 00:08:13.900
+Où places-tu ces dix tests ?
+
+00:08:13.900 --> 00:08:15.920
+A, dans dix parcours d'achat complets.
+
+00:08:15.920 --> 00:08:18.580
+B, dans un test unitaire ou de composant.
+
+00:08:18.580 --> 00:08:20.312
+C, dans un test de charge.
+
+00:08:20.912 --> 00:08:24.245
+Pense au temps d'exécution, et à la précision de l'échec.
+
+00:08:30.845 --> 00:08:33.240
+Réponse B. C'est une règle d'affichage,
+
+00:08:33.240 --> 00:08:35.008
+isolée, avec beaucoup de cas.
+
+00:08:35.008 --> 00:08:37.340
+Dix parcours complets seraient très lents,
+
+00:08:37.340 --> 00:08:41.660
+et en cas d'échec, tu devrais chercher la cause parmi vingt étapes.
+
+00:08:41.660 --> 00:08:46.760
+Le test de charge mesure la résistance du serveur face à beaucoup d'utilisateurs.
+
+00:08:46.760 --> 00:08:48.209
+Ce n'est pas la question ici.
+
+00:08:49.209 --> 00:08:52.625
+À toi. L'adresse « api slash moi » dit qui est connecté.
+
+00:08:52.625 --> 00:08:55.280
+Écris deux tests, sans ouvrir de page.
+
+00:08:55.280 --> 00:08:57.180
+Le premier vérifie le refus.
+
+00:08:57.180 --> 00:08:59.440
+Le second se connecte, puis relit.
+
+00:08:59.440 --> 00:09:02.872
+Rappelle-toi que la commande garde les cookies d'un appel à l'autre.
+
+00:09:03.472 --> 00:09:06.158
+Mets la vidéo en pause, puis reviens comparer.
+
+00:09:11.158 --> 00:09:13.880
+Premier test : un inconnu est refusé.
+
+00:09:13.880 --> 00:09:16.777
+L'isolation garantit qu'on n'est pas connecté par hasard.
+
+00:09:17.377 --> 00:09:20.840
+Deuxième test : on se connecte, le cookie est gardé,
+
+00:09:20.840 --> 00:09:23.240
+et le second appel donne l'adresse.
+
+00:09:23.240 --> 00:09:27.456
+Deux tests, quelques millisecondes, et la sécurité de base est contrôlée.
+
+00:09:28.056 --> 00:09:32.400
+Retiens de ce module : « cy point request » pour parler au serveur,
+
+00:09:32.400 --> 00:09:36.600
+l'option de code pour les refus, et le composant pour les nombreux petits cas.
+
+00:09:36.600 --> 00:09:39.260
+Au prochain module, on devient enquêteur :
+
+00:09:39.260 --> 00:09:43.014
+lire un échec, trouver la cause, et guérir un test instable.

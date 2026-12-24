@@ -1,0 +1,526 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.300
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.300 --> 00:00:06.940
+Beaucoup de tests échouent alors que le code est bon.
+
+00:00:06.940 --> 00:00:09.060
+La cause, ce sont souvent les données :
+
+00:00:09.060 --> 00:00:11.660
+un compte supprimé, un panier déjà rempli,
+
+00:00:11.660 --> 00:00:15.377
+un produit épuisé. Dans ce module, on reprend le contrôle.
+
+00:00:16.377 --> 00:00:18.160
+Avant les outils, les principes.
+
+00:00:18.160 --> 00:00:20.304
+De bonnes données ont quatre qualités.
+
+00:00:20.904 --> 00:00:25.000
+Elles sont connues. Si tu écris « il doit y avoir au moins un client »,
+
+00:00:25.000 --> 00:00:27.032
+tu ne sais pas vraiment ce que tu testes.
+
+00:00:27.632 --> 00:00:29.900
+Elles appartiennent à un seul test.
+
+00:00:29.900 --> 00:00:33.706
+Deux tests qui partagent le même compte finissent toujours par se gêner.
+
+00:00:34.306 --> 00:00:37.560
+Elles sont recréées. Lance ton test deux fois de suite.
+
+00:00:37.560 --> 00:00:40.348
+S'il échoue la deuxième fois, il laisse des traces.
+
+00:00:40.948 --> 00:00:43.600
+Et elles sont fictives. Une vraie adresse,
+
+00:00:43.600 --> 00:00:45.760
+un vrai nom, c'est une donnée personnelle,
+
+00:00:45.760 --> 00:00:49.696
+protégée par la loi. Elle n'a rien à faire dans une capture d'écran.
+
+00:00:50.696 --> 00:00:52.880
+Premier outil : la fixture.
+
+00:00:52.880 --> 00:00:56.600
+C'est un simple fichier de données, en général en JSON,
+
+00:00:56.600 --> 00:00:58.401
+rangé dans le dossier du même nom.
+
+00:00:59.001 --> 00:01:01.980
+Attention au vocabulaire. Dans Playwright,
+
+00:01:01.980 --> 00:01:06.080
+le mot fixture désigne autre chose : un objet préparé pour le test.
+
+00:01:06.080 --> 00:01:07.800
+Ici, c'est juste un fichier.
+
+00:01:07.800 --> 00:01:10.956
+En entretien, précise toujours de quel outil tu parles.
+
+00:01:11.956 --> 00:01:14.596
+Voici le fichier de comptes de notre boutique.
+
+00:01:15.196 --> 00:01:16.940
+En haut, un compte valable.
+
+00:01:16.940 --> 00:01:19.360
+Il est public et ne sert qu'à ce site local,
+
+00:01:19.360 --> 00:01:20.948
+donc on peut l'écrire ici.
+
+00:01:21.548 --> 00:01:24.740
+En dessous, quatre comptes qui doivent être refusés.
+
+00:01:24.740 --> 00:01:27.500
+Chacun a une description, dans le champ « cas ».
+
+00:01:27.500 --> 00:01:29.640
+Un mauvais mot de passe, une adresse inconnue,
+
+00:01:29.640 --> 00:01:32.034
+des minuscules, et une espace en trop.
+
+00:01:32.634 --> 00:01:37.460
+Ce dernier cas est malin. Beaucoup de gens copient leur mot de passe avec une espace
+
+00:01:37.460 --> 00:01:39.680
+à la fin. Que doit faire le site ?
+
+00:01:39.680 --> 00:01:42.813
+C'est une vraie question à poser au responsable du produit.
+
+00:01:43.813 --> 00:01:47.400
+Maintenant, on transforme ces quatre lignes en quatre tests,
+
+00:01:47.400 --> 00:01:48.746
+avec une seule boucle.
+
+00:01:49.346 --> 00:01:53.107
+On importe le fichier, comme n'importe quel module JavaScript.
+
+00:01:53.707 --> 00:01:56.100
+Pour chaque ligne, on déclare un test.
+
+00:01:56.100 --> 00:01:58.550
+La description du cas entre dans le titre.
+
+00:01:59.150 --> 00:02:02.260
+Le contenu du test est écrit une seule fois.
+
+00:02:02.260 --> 00:02:04.920
+Demain, tu ajoutes un cinquième cas dans le fichier,
+
+00:02:04.920 --> 00:02:08.400
+et tu as un cinquième test, sans toucher au code.
+
+00:02:08.400 --> 00:02:11.129
+On appelle cela un test piloté par les données.
+
+00:02:12.129 --> 00:02:15.180
+Voici l'exécution réelle. Quatre lignes,
+
+00:02:15.180 --> 00:02:18.440
+quatre titres clairs. Si un jour le troisième échoue,
+
+00:02:18.440 --> 00:02:21.401
+tu sais immédiatement que le site accepte les minuscules.
+
+00:02:22.001 --> 00:02:26.220
+Compare avec un seul test qui ferait les quatre essais à la suite.
+
+00:02:26.220 --> 00:02:29.940
+Il s'arrêterait au premier échec, et te cacherait les autres.
+
+00:02:29.940 --> 00:02:33.080
+Un cas, un test, un titre : c'est plus long à l'écran,
+
+00:02:33.080 --> 00:02:34.656
+mais beaucoup plus utile.
+
+00:02:35.656 --> 00:02:37.720
+Un danger discret, maintenant.
+
+00:02:37.720 --> 00:02:40.680
+Une fixture est une photo, et une photo ne change pas.
+
+00:02:41.280 --> 00:02:44.460
+Un jour, le serveur renomme le champ « prix » en « montant ».
+
+00:02:44.460 --> 00:02:46.621
+Ton fichier, lui, garde l'ancien nom.
+
+00:02:47.221 --> 00:02:51.320
+Tes tests simulés restent verts, puisque la page lit encore l'ancien format.
+
+00:02:51.320 --> 00:02:53.653
+Et la production tombe en panne.
+
+00:02:54.253 --> 00:02:59.400
+Le remède, c'est de garder un petit test qui interroge la vraie API et vérifie les mêmes
+
+00:02:59.400 --> 00:03:01.749
+champs. On l'écrira au module dix.
+
+00:03:02.349 --> 00:03:06.720
+Et quand le format change, on met à jour les fichiers en même temps que le code,
+
+00:03:06.720 --> 00:03:08.768
+dans la même demande de fusion.
+
+00:03:09.768 --> 00:03:12.040
+Il existe deux façons de lire une fixture,
+
+00:03:12.040 --> 00:03:15.639
+et la différence vient encore de la file de commandes.
+
+00:03:16.239 --> 00:03:18.240
+L'import lit le fichier tout de suite,
+
+00:03:18.240 --> 00:03:20.500
+avant même le premier test.
+
+00:03:20.500 --> 00:03:23.620
+Tu peux donc l'utiliser pour créer des tests en boucle.
+
+00:03:23.620 --> 00:03:25.031
+C'est mon choix par défaut.
+
+00:03:25.631 --> 00:03:29.200
+La commande « cy point fixture » lit le fichier pendant le test,
+
+00:03:29.200 --> 00:03:33.120
+à son tour dans la file. Tu reçois la valeur dans un « then ».
+
+00:03:33.120 --> 00:03:35.560
+Si tu essaies de créer des tests avec elle,
+
+00:03:35.560 --> 00:03:38.532
+c'est trop tard : la liste des tests est déjà fixée.
+
+00:03:39.532 --> 00:03:41.740
+Une fixture ne suffit pas toujours.
+
+00:03:41.740 --> 00:03:43.917
+Selon le besoin, il y a quatre chemins.
+
+00:03:44.517 --> 00:03:46.600
+Tu testes seulement un affichage ?
+
+00:03:46.600 --> 00:03:49.146
+Simule la réponse, comme au module précédent.
+
+00:03:49.746 --> 00:03:53.540
+Il faut une vraie donnée, par exemple un client ou une commande ?
+
+00:03:53.540 --> 00:03:56.726
+Crée-la par l'API. C'est rapide et proche de la réalité.
+
+00:03:57.326 --> 00:03:58.780
+L'API ne sait pas le faire ?
+
+00:03:58.780 --> 00:04:01.042
+Passe par Node, avec une tâche.
+
+00:04:01.642 --> 00:04:04.380
+Et si la donnée vit dans le navigateur,
+
+00:04:04.380 --> 00:04:06.820
+écris-la directement dans le stockage local.
+
+00:04:06.820 --> 00:04:09.076
+Un seul chemin est presque toujours mauvais :
+
+00:04:09.076 --> 00:04:11.440
+préparer en cliquant dans dix écrans.
+
+00:04:11.440 --> 00:04:13.560
+C'est lent, et si l'un des écrans casse,
+
+00:04:13.560 --> 00:04:14.865
+tous tes tests tombent.
+
+00:04:15.865 --> 00:04:20.460
+Exemple concret. Notre boutique garde le panier dans le stockage local.
+
+00:04:20.460 --> 00:04:23.481
+On veut tester la page du panier, pas l'ajout des produits.
+
+00:04:24.081 --> 00:04:28.444
+L'option « on before load » s'exécute juste avant les scripts du site.
+
+00:04:29.044 --> 00:04:31.620
+On y dépose un panier tout prêt : deux écrans,
+
+00:04:31.620 --> 00:04:33.404
+à cent quatre-vingt-neuf euros.
+
+00:04:34.004 --> 00:04:39.000
+La page s'ouvre, elle lit le panier, et affiche trois cent soixante-dix-huit euros.
+
+00:04:39.000 --> 00:04:41.880
+Le test dure moins de deux dixièmes de seconde.
+
+00:04:41.880 --> 00:04:45.080
+Sa limite : si le site change le format du panier,
+
+00:04:45.080 --> 00:04:49.424
+il faudra l'adapter. Garde donc aussi un test qui passe par les vrais clics.
+
+00:04:50.424 --> 00:04:53.200
+Passons du côté Node, avec les tâches.
+
+00:04:53.200 --> 00:04:55.254
+Tu te souviens des deux côtés du module un ?
+
+00:04:55.854 --> 00:04:58.680
+Dans la configuration, on déclare une tâche,
+
+00:04:58.680 --> 00:05:02.100
+ici nommée « total ». C'est une fonction ordinaire.
+
+00:05:02.100 --> 00:05:04.480
+Notre exemple fait une simple addition,
+
+00:05:04.480 --> 00:05:07.600
+mais elle pourrait vider une table, lire un fichier Excel,
+
+00:05:07.600 --> 00:05:09.834
+ou créer un client dans la base.
+
+00:05:10.434 --> 00:05:12.400
+Dans le test, on l'appelle par son nom,
+
+00:05:12.400 --> 00:05:15.944
+avec une donnée. Le résultat revient, et on le vérifie.
+
+00:05:16.544 --> 00:05:19.520
+Deux règles. On n'envoie que des données simples,
+
+00:05:19.520 --> 00:05:22.500
+jamais une fonction. Et la tâche n'est pas réessayée :
+
+00:05:22.500 --> 00:05:25.446
+si le résultat met du temps, c'est à elle d'attendre.
+
+00:05:26.446 --> 00:05:29.375
+Suivons le trajet, avec un cas plus réaliste :
+
+00:05:29.375 --> 00:05:31.743
+créer un client dans une base de test.
+
+00:05:32.343 --> 00:05:35.500
+Le test envoie le nom de la tâche et les données.
+
+00:05:35.500 --> 00:05:38.080
+Node reçoit, ouvre la base, insère le client,
+
+00:05:38.080 --> 00:05:40.120
+et récupère son identifiant.
+
+00:05:40.720 --> 00:05:44.280
+L'identifiant revient dans le test, qui peut enfin continuer.
+
+00:05:44.280 --> 00:05:47.840
+Pendant tout ce temps, le mot de passe de la base est resté du côté Node.
+
+00:05:47.840 --> 00:05:50.280
+Il n'est jamais entré dans le navigateur.
+
+00:05:50.280 --> 00:05:54.380
+Et une précaution : vérifie toujours que tu es sur une base de test.
+
+00:05:54.380 --> 00:05:57.280
+Une tâche qui vide une table, au mauvais endroit,
+
+00:05:57.280 --> 00:05:58.527
+c'est un incident grave.
+
+00:05:59.527 --> 00:06:02.320
+Et voici l'erreur que tout le monde fait un jour.
+
+00:06:02.320 --> 00:06:03.789
+La tâche ne renvoie rien.
+
+00:06:04.389 --> 00:06:09.394
+Cypress refuse. Pour lui, une tâche sans réponse est peut-être une tâche oubliée ou mal
+
+00:06:09.394 --> 00:06:13.040
+écrite. Tu dois renvoyer une valeur, ou au moins « null »,
+
+00:06:13.040 --> 00:06:15.640
+qui veut dire : j'ai fini, je n'ai rien à te donner.
+
+00:06:15.640 --> 00:06:18.320
+Ajoute « return null » à la fin de ta fonction,
+
+00:06:18.320 --> 00:06:19.348
+et c'est réglé.
+
+00:06:20.348 --> 00:06:23.881
+Parlons des secrets, car c'est là qu'on fait les erreurs les plus graves.
+
+00:06:24.481 --> 00:06:28.240
+Un mot de passe ou un jeton ne s'écrit jamais dans le code.
+
+00:06:28.240 --> 00:06:30.580
+Il vient d'une variable d'environnement,
+
+00:06:30.580 --> 00:06:33.780
+c'est-à-dire une valeur donnée au programme par la machine,
+
+00:06:33.780 --> 00:06:36.900
+en dehors du code. Son nom commence par CYPRESS.
+
+00:06:37.500 --> 00:06:40.140
+Un réglage public, comme un numéro de version,
+
+00:06:40.140 --> 00:06:44.362
+peut être exposé. Mais attention : la page web peut le lire.
+
+00:06:44.962 --> 00:06:47.240
+Les données d'exemple vont dans les fixtures,
+
+00:06:47.240 --> 00:06:50.135
+et l'adresse du site dans la configuration.
+
+00:06:51.135 --> 00:06:54.600
+La commande « cy point env » demande une valeur précise,
+
+00:06:54.600 --> 00:06:56.700
+au moment où on en a besoin.
+
+00:06:56.700 --> 00:06:59.776
+La variable d'environnement s'appelle CYPRESS,
+
+00:06:59.776 --> 00:07:02.080
+tiret bas, M D P, tiret bas, TEST.
+
+00:07:02.080 --> 00:07:04.259
+Le préfixe disparaît dans le test.
+
+00:07:04.859 --> 00:07:08.920
+Pour vérifier qu'elle existe, on compare un résultat vrai ou faux.
+
+00:07:08.920 --> 00:07:13.485
+Si tu comparais la valeur elle-même, elle s'afficherait en clair dans le journal.
+
+00:07:14.085 --> 00:07:18.440
+Et pour la taper, on coupe le journal sur cette ligne avec l'option « log ».
+
+00:07:18.440 --> 00:07:22.437
+Pense aussi aux vidéos : un mot de passe affiché à l'écran y reste.
+
+00:07:23.437 --> 00:07:27.420
+Si tu rejoins un projet ancien, tu verras « Cypress point env »,
+
+00:07:27.420 --> 00:07:31.356
+avec une majuscule. Voici ce qui arrive en version seize.
+
+00:07:31.956 --> 00:07:34.040
+La fonction a été retirée.
+
+00:07:34.040 --> 00:07:36.580
+Elle plaçait toutes les valeurs dans le navigateur,
+
+00:07:36.580 --> 00:07:38.540
+donc à portée du site et de ses scripts.
+
+00:07:38.540 --> 00:07:42.530
+Le message donne la solution : « expose » pour ce qui est public,
+
+00:07:42.530 --> 00:07:45.160
+« cy point env » pour ce qui est secret.
+
+00:07:45.160 --> 00:07:48.841
+En entretien, citer ce changement montre que tu suis vraiment l'outil.
+
+00:07:49.841 --> 00:07:52.080
+Question. Avant chaque test du panier,
+
+00:07:52.080 --> 00:07:53.920
+il te faut un client tout neuf.
+
+00:07:53.920 --> 00:07:57.100
+Tu choisis A, remplir le formulaire d'inscription.
+
+00:07:57.100 --> 00:07:59.440
+B, créer le client par un appel d'API.
+
+00:07:59.440 --> 00:08:02.460
+Ou C, utiliser toujours le même client partagé.
+
+00:08:03.060 --> 00:08:05.554
+Pense à la vitesse, et à ce qui peut casser.
+
+00:08:12.154 --> 00:08:16.980
+Réponse B. L'appel d'API est rapide, et le client n'appartient qu'à ce test.
+
+00:08:16.980 --> 00:08:20.980
+La A marche, mais elle est lente, et si l'inscription tombe en panne,
+
+00:08:20.980 --> 00:08:23.800
+tous les tests du panier deviennent rouges sans raison.
+
+00:08:23.800 --> 00:08:27.858
+La C crée des tests qui se gênent, surtout quand ils tournent en parallèle.
+
+00:08:28.858 --> 00:08:33.300
+À toi. Écris trois tests qui vérifient le total de trois paniers différents,
+
+00:08:33.300 --> 00:08:37.740
+avec une seule boucle. Calcule les deux derniers totaux à la main avant de coder.
+
+00:08:37.740 --> 00:08:40.940
+Le clavier coûte quarante-neuf euros quatre-vingt-dix,
+
+00:08:40.940 --> 00:08:43.038
+et l'écran cent quatre-vingt-neuf.
+
+00:08:43.638 --> 00:08:46.400
+Mets la vidéo en pause. Prends ton temps,
+
+00:08:46.400 --> 00:08:48.922
+c'est l'exercice le plus complet depuis le début.
+
+00:08:53.922 --> 00:08:56.520
+Voici ma version. Les données d'abord :
+
+00:08:56.520 --> 00:08:59.360
+un nom, des achats, un total attendu.
+
+00:08:59.360 --> 00:09:02.302
+Le mélange donne quatre-vingt-neuf euros soixante-dix.
+
+00:09:02.902 --> 00:09:05.880
+Puis la boucle, avec deux objets, « produits » et « panier »,
+
+00:09:05.880 --> 00:09:08.020
+que l'on construira au module neuf.
+
+00:09:08.020 --> 00:09:10.240
+Si tu as tout écrit avec des clics directs,
+
+00:09:10.240 --> 00:09:12.680
+c'est juste aussi. Retiens : une donnée connue,
+
+00:09:12.680 --> 00:09:15.440
+propre au test, préparée par le chemin le plus court,
+
+00:09:15.440 --> 00:09:17.480
+et aucun secret dans le code.
+
+00:09:17.480 --> 00:09:21.749
+Prochain module : la connexion, et comment ne plus se reconnecter cent fois.

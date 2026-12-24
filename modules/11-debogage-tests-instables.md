@@ -213,9 +213,9 @@ it('la page croit être le 15 janvier 2026', () => {
 
 === schema | Mener l'enquête
 ```mermaid
-flowchart TD
-  A{"Lancé seul 20 fois, échoue-t-il ?"} -->|oui| B{"Le réseau varie-t-il ?"}
-  A -->|non| C{"Échoue-t-il avec les autres ?"}
+flowchart LR
+  A["Lancé seul 20 fois,<br/>échoue-t-il ?"] -->|oui| B["Le réseau<br/>varie-t-il ?"]
+  A -->|non| C["Échoue-t-il<br/>avec les autres ?"]
   B -->|oui| D["Attendre l'appel, ou simuler"]
   B -->|non| E["Chercher then, pause, horloge"]
   C -->|oui| F["Isoler les données"]

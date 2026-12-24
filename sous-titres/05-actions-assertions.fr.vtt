@@ -1,0 +1,532 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.280
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.280 --> 00:00:08.460
+Tu sais trouver un élément, et tu sais dans quel ordre Cypress travaille.
+
+00:00:08.460 --> 00:00:10.340
+Maintenant, on agit et on vérifie.
+
+00:00:10.340 --> 00:00:13.550
+Notre terrain de jeu : le panier de la Boutique TP.
+
+00:00:14.550 --> 00:00:17.617
+Tout bon test a trois temps, toujours dans le même ordre.
+
+00:00:18.217 --> 00:00:21.200
+Préparer : on met l'application dans un état connu.
+
+00:00:21.200 --> 00:00:24.750
+Ici, on ouvre la page des produits, avec un panier vide.
+
+00:00:25.350 --> 00:00:27.760
+Agir : on fait un geste d'utilisateur,
+
+00:00:27.760 --> 00:00:31.940
+un seul si possible. Si ton test contient quinze actions,
+
+00:00:31.940 --> 00:00:33.632
+il en cache sans doute plusieurs.
+
+00:00:34.232 --> 00:00:37.500
+Vérifier : on contrôle le résultat visible.
+
+00:00:37.500 --> 00:00:39.700
+Sans cette étape, tu n'as pas un test,
+
+00:00:39.700 --> 00:00:42.700
+tu as une visite guidée. Le navigateur se promène,
+
+00:00:42.700 --> 00:00:44.467
+et personne ne regarde.
+
+00:00:45.467 --> 00:00:48.827
+Voici les gestes dont tu auras besoin presque chaque jour.
+
+00:00:49.427 --> 00:00:52.400
+« Type » tape du texte, lettre par lettre.
+
+00:00:52.400 --> 00:00:56.180
+Le mot « enter », entre accolades, appuie sur la touche Entrée.
+
+00:00:56.180 --> 00:00:59.531
+C'est utile pour vérifier qu'un formulaire marche sans souris.
+
+00:01:00.131 --> 00:01:03.620
+« Clear » vide un champ, « select » choisit dans une liste déroulante,
+
+00:01:03.620 --> 00:01:05.464
+et « check » coche une case.
+
+00:01:06.064 --> 00:01:08.280
+« Press » envoie une vraie touche du clavier,
+
+00:01:08.280 --> 00:01:12.740
+comme la tabulation. Les autres actions simulent des événements en JavaScript.
+
+00:01:12.740 --> 00:01:15.580
+Et note bien qu'il n'existe pas de commande « hover »,
+
+00:01:15.580 --> 00:01:18.080
+pour le survol de la souris.
+
+00:01:18.080 --> 00:01:19.202
+C'est une limite connue.
+
+00:01:20.202 --> 00:01:23.720
+Quand tu demandes un clic, Cypress ne clique pas bêtement.
+
+00:01:23.720 --> 00:01:27.176
+Il se demande : un vrai utilisateur pourrait-il le faire ?
+
+00:01:27.776 --> 00:01:32.119
+Il fait défiler la page, puis vérifie que l'élément est visible et actif.
+
+00:01:32.719 --> 00:01:34.840
+Ensuite, il attend la fin d'une animation,
+
+00:01:34.840 --> 00:01:37.500
+et vérifie que rien ne le recouvre.
+
+00:01:37.500 --> 00:01:40.341
+Un voile gris pendant un chargement, par exemple.
+
+00:01:40.941 --> 00:01:44.754
+Si un contrôle échoue, il réessaie, pendant quatre secondes au plus.
+
+00:01:45.354 --> 00:01:46.640
+Et seulement après, il clique.
+
+00:01:46.640 --> 00:01:47.689
+Une seule fois.
+
+00:01:48.689 --> 00:01:53.300
+Pour cet essai, on a posé exprès un voile transparent sur toute la page,
+
+00:01:53.300 --> 00:01:56.235
+comme un écran de chargement qui ne disparaît jamais.
+
+00:01:56.835 --> 00:01:59.180
+À droite, les quatre produits sont bien là.
+
+00:01:59.180 --> 00:02:01.814
+À l'œil, on pourrait croire que tout fonctionne.
+
+00:02:02.414 --> 00:02:05.380
+À gauche, la dernière ligne du journal est rouge :
+
+00:02:05.380 --> 00:02:08.660
+le clic a échoué. Et c'est une excellente nouvelle.
+
+00:02:08.660 --> 00:02:11.500
+Un vrai utilisateur serait bloqué lui aussi.
+
+00:02:11.500 --> 00:02:13.470
+Ton test vient de trouver un défaut.
+
+00:02:14.470 --> 00:02:16.840
+Le message nomme le bouton visé.
+
+00:02:16.840 --> 00:02:20.792
+Ici, le délai était réduit à une seconde et demie pour aller plus vite.
+
+00:02:21.392 --> 00:02:25.440
+Puis il nomme le coupable : un bloc, avec la classe « voile ».
+
+00:02:25.440 --> 00:02:27.700
+Tu peux copier cette ligne dans un ticket.
+
+00:02:27.700 --> 00:02:30.194
+Le développeur saura tout de suite où chercher.
+
+00:02:30.794 --> 00:02:33.180
+Et il propose l'option « force ».
+
+00:02:33.180 --> 00:02:35.540
+Méfie-toi. Elle saute tous les contrôles.
+
+00:02:35.540 --> 00:02:37.820
+Ton test devient vert, mais l'utilisateur,
+
+00:02:37.820 --> 00:02:43.738
+lui, reste bloqué. Dans une équipe, demande une explication écrite pour chaque clic forcé.
+
+00:02:44.738 --> 00:02:49.720
+Une assertion est une vérification qui fait échouer le test si elle est fausse.
+
+00:02:49.720 --> 00:02:51.960
+Tu n'as pas besoin de les connaître toutes.
+
+00:02:51.960 --> 00:02:53.868
+Ces six lignes couvrent l'essentiel.
+
+00:02:54.468 --> 00:02:56.760
+Un élément est visible ou absent.
+
+00:02:56.760 --> 00:02:59.181
+Son texte est exact, ou contient un morceau.
+
+00:02:59.781 --> 00:03:03.758
+On compte des éléments. On vérifie qu'un bouton est bloqué ou actif.
+
+00:03:04.358 --> 00:03:07.920
+On lit la valeur d'un champ, et on contrôle l'adresse de la page.
+
+00:03:07.920 --> 00:03:11.220
+Celle-ci est très utile après une connexion :
+
+00:03:11.220 --> 00:03:13.854
+elle prouve qu'on est vraiment arrivé au bon endroit.
+
+00:03:14.854 --> 00:03:17.061
+Tu verras deux écritures dans les projets :
+
+00:03:17.061 --> 00:03:19.720
+« should » et « expect ». Elles ne se remplacent pas.
+
+00:03:20.320 --> 00:03:22.378
+« Should » s'accroche à une commande.
+
+00:03:22.378 --> 00:03:25.899
+Elle profite du réessai. C'est ton choix par défaut pour l'écran.
+
+00:03:26.499 --> 00:03:29.600
+« Expect » compare deux valeurs, immédiatement.
+
+00:03:29.600 --> 00:03:32.280
+Tu l'utilises quand tu as déjà la valeur en main,
+
+00:03:32.280 --> 00:03:34.440
+par exemple la réponse d'une API.
+
+00:03:34.440 --> 00:03:37.440
+Et si tu places « expect » dans la fonction d'un « should »,
+
+00:03:37.440 --> 00:03:39.560
+toute la fonction est réessayée.
+
+00:03:39.560 --> 00:03:41.044
+Tu as alors le meilleur des deux.
+
+00:03:42.044 --> 00:03:44.774
+Écrivons maintenant une vraie suite pour le panier.
+
+00:03:45.375 --> 00:03:49.152
+Le mot « describe » regroupe des tests qui parlent du même sujet.
+
+00:03:49.752 --> 00:03:53.220
+« Before each » s'exécute avant chaque test du groupe.
+
+00:03:53.220 --> 00:03:55.760
+Ici, il ouvre la page des produits.
+
+00:03:55.760 --> 00:03:59.980
+Cypress a aussi vidé la page, les cookies et le stockage local :
+
+00:03:59.980 --> 00:04:02.183
+le panier est donc vide, à chaque fois.
+
+00:04:02.783 --> 00:04:04.108
+On ajoute un clavier.
+
+00:04:04.708 --> 00:04:08.300
+Et on vérifie deux choses : le message que lit l'utilisateur,
+
+00:04:08.300 --> 00:04:11.100
+et le compteur du menu. Pourquoi les deux ?
+
+00:04:11.100 --> 00:04:14.781
+Parce que le message pourrait s'afficher alors que le panier n'a pas changé.
+
+00:04:15.781 --> 00:04:17.786
+Deux autres cas, plus intéressants.
+
+00:04:18.386 --> 00:04:21.060
+Pour le casque épuisé, on ne clique pas.
+
+00:04:21.060 --> 00:04:23.520
+Un clic attendrait que le bouton devienne actif,
+
+00:04:23.520 --> 00:04:26.100
+puis échouerait. On vérifie donc l'état :
+
+00:04:26.100 --> 00:04:29.160
+désactivé, avec le texte « Épuisé ».
+
+00:04:29.160 --> 00:04:31.753
+Le mot « and » ajoute simplement une vérification.
+
+00:04:32.353 --> 00:04:35.420
+Pour le total, on ajoute deux claviers et une souris,
+
+00:04:35.420 --> 00:04:36.807
+puis on ouvre le panier.
+
+00:04:37.407 --> 00:04:41.620
+Regarde le commentaire. Deux fois quarante-neuf euros quatre-vingt-dix,
+
+00:04:41.620 --> 00:04:46.180
+plus dix-neuf euros quatre-vingt-dix, font cent dix-neuf euros soixante-dix.
+
+00:04:46.180 --> 00:04:49.388
+Ce calcul se fait à la main, avant de lancer le test.
+
+00:04:49.988 --> 00:04:53.440
+Ne recopie jamais le résultat affiché à l'écran.
+
+00:04:53.440 --> 00:04:56.280
+Si le site se trompe, tu recopierais son erreur,
+
+00:04:56.280 --> 00:04:58.811
+et ton test la protégerait pour toujours.
+
+00:04:59.811 --> 00:05:02.740
+Voici ce que Cypress voyait à ce moment-là.
+
+00:05:02.740 --> 00:05:05.025
+Deux lignes : deux claviers, et une souris.
+
+00:05:05.625 --> 00:05:09.080
+Et le total, cent dix-neuf euros soixante-dix.
+
+00:05:09.080 --> 00:05:11.820
+Cette image vient de la commande « screenshot ».
+
+00:05:11.820 --> 00:05:14.720
+Elle est utile pour un rapport ou pour une discussion,
+
+00:05:14.720 --> 00:05:17.180
+mais elle ne remplace jamais une assertion.
+
+00:05:17.180 --> 00:05:19.471
+Une photo ne fait pas échouer un test.
+
+00:05:20.471 --> 00:05:22.400
+Parfois, compter ne suffit pas.
+
+00:05:22.400 --> 00:05:24.900
+On cherche la lettre S dans notre boutique.
+
+00:05:24.900 --> 00:05:27.012
+Deux produits doivent rester, mais lesquels ?
+
+00:05:27.612 --> 00:05:29.940
+D'abord, on attend les quatre produits.
+
+00:05:29.940 --> 00:05:32.706
+Sans cette ligne, on pourrait taper avant leur arrivée.
+
+00:05:33.306 --> 00:05:35.340
+Ensuite, on lit tous les titres affichés,
+
+00:05:35.340 --> 00:05:37.255
+et on les range dans une liste.
+
+00:05:37.855 --> 00:05:40.520
+Puis on compare la liste entière : souris,
+
+00:05:40.520 --> 00:05:41.814
+puis casque, dans cet ordre.
+
+00:05:41.814 --> 00:05:45.040
+« Deep equal » veut dire que le contenu doit être identique,
+
+00:05:45.040 --> 00:05:47.580
+élément par élément. Un produit en trop,
+
+00:05:47.580 --> 00:05:50.740
+un nom manquant, un mauvais ordre : le test le verra.
+
+00:05:50.740 --> 00:05:54.901
+Et comme c'est un « should », tout est réessayé jusqu'à ce que la page soit prête.
+
+00:05:55.901 --> 00:05:58.849
+Un test peut être vert et ne rien prouver. Comparons.
+
+00:05:59.449 --> 00:06:03.291
+À gauche, des vérifications qui ne peuvent presque jamais échouer.
+
+00:06:03.291 --> 00:06:05.680
+Toute adresse contient une barre oblique.
+
+00:06:05.680 --> 00:06:08.160
+Et vérifier qu'une erreur n'existe pas,
+
+00:06:08.160 --> 00:06:12.753
+tout de suite après un clic, réussit aussi quand l'erreur n'est pas encore arrivée.
+
+00:06:13.353 --> 00:06:16.680
+À droite, chaque vérification a une valeur précise.
+
+00:06:16.680 --> 00:06:19.860
+Et pour une absence, on attend d'abord un signe positif,
+
+00:06:19.860 --> 00:06:21.460
+comme un message de réussite.
+
+00:06:21.460 --> 00:06:24.747
+Ensuite seulement, on vérifie que l'erreur n'est pas là.
+
+00:06:25.747 --> 00:06:29.060
+Même raisonnement avec une connexion refusée.
+
+00:06:29.060 --> 00:06:31.540
+La commande « se connecter » est une commande à nous,
+
+00:06:31.540 --> 00:06:33.551
+qu'on écrira au module neuf.
+
+00:06:34.151 --> 00:06:36.480
+On vérifie d'abord le message d'erreur,
+
+00:06:36.480 --> 00:06:38.158
+celui que lit l'utilisateur.
+
+00:06:38.758 --> 00:06:42.460
+Puis on vérifie qu'on est resté sur la page de connexion.
+
+00:06:42.460 --> 00:06:46.640
+Sans cette ligne, un site qui affiche l'erreur mais laisse quand même entrer passerait
+
+00:06:46.640 --> 00:06:51.739
+le test. Or c'est exactement le défaut le plus grave qu'on puisse imaginer ici.
+
+00:06:52.739 --> 00:06:57.240
+Autre situation fréquente : on clique sur « Se connecter » sans rien remplir.
+
+00:06:57.240 --> 00:07:00.287
+Une petite bulle apparaît, « veuillez renseigner ce champ ».
+
+00:07:00.887 --> 00:07:04.400
+Cette bulle appartient au navigateur, pas à la page.
+
+00:07:04.400 --> 00:07:07.200
+Si tu cherches son texte, tu ne trouveras rien.
+
+00:07:07.200 --> 00:07:09.820
+On interroge donc le champ : il est invalide,
+
+00:07:09.820 --> 00:07:11.216
+parce que sa valeur manque.
+
+00:07:11.816 --> 00:07:15.040
+Et on vérifie qu'aucun appel n'est parti vers le serveur.
+
+00:07:15.040 --> 00:07:17.820
+La commande « intercept » surveille le réseau,
+
+00:07:17.820 --> 00:07:21.100
+et on compte zéro appel. C'est une double preuve :
+
+00:07:21.100 --> 00:07:24.660
+l'utilisateur est prévenu, et le serveur n'est pas dérangé.
+
+00:07:24.660 --> 00:07:27.664
+Le réseau, c'est justement le sujet du prochain module.
+
+00:07:28.664 --> 00:07:31.652
+Un mot sur le temps, car c'est là que naissent les tests lents.
+
+00:07:32.252 --> 00:07:35.400
+Cypress attend déjà quatre secondes, si besoin.
+
+00:07:35.400 --> 00:07:37.997
+Dans la plupart des cas, tu n'as rien à ajouter.
+
+00:07:38.597 --> 00:07:40.380
+Un rapport long à produire ?
+
+00:07:40.380 --> 00:07:42.440
+Allonge le délai sur cette seule ligne.
+
+00:07:42.440 --> 00:07:47.220
+Pas dans toute la configuration, sinon chaque vrai échec deviendra très lent.
+
+00:07:47.820 --> 00:07:49.720
+Et la pause fixe, « wait trois mille » ?
+
+00:07:49.720 --> 00:07:53.800
+Trop longue quand tout va bien, trop courte quand le serveur est fatigué.
+
+00:07:53.800 --> 00:07:54.920
+Elle a tous les défauts.
+
+00:07:55.520 --> 00:07:57.700
+Attends plutôt ce que tu attends vraiment :
+
+00:07:57.700 --> 00:08:00.776
+un texte, une adresse, ou une réponse du serveur.
+
+00:08:01.776 --> 00:08:05.000
+Question. L'utilisateur clique sur « Vider le panier ».
+
+00:08:05.000 --> 00:08:06.840
+Quelle vérification choisis-tu ?
+
+00:08:06.840 --> 00:08:09.940
+A, le panier existe. B, aucune erreur n'existe.
+
+00:08:09.940 --> 00:08:12.940
+C, le message « Votre panier est vide » est visible,
+
+00:08:12.940 --> 00:08:14.851
+et le compteur affiche zéro.
+
+00:08:15.451 --> 00:08:19.178
+Demande-toi laquelle échouerait si le bouton ne faisait rien du tout.
+
+00:08:25.778 --> 00:08:28.960
+C'est la C. Elle contrôle le résultat à deux endroits.
+
+00:08:28.960 --> 00:08:32.220
+La A resterait verte même si le bouton était cassé.
+
+00:08:32.220 --> 00:08:35.200
+La B aussi : pas d'erreur ne veut pas dire que ça marche.
+
+00:08:35.200 --> 00:08:38.320
+Garde cette astuce : pour juger un test,
+
+00:08:38.320 --> 00:08:42.280
+imagine la fonction en panne, et demande-toi s'il deviendrait rouge.
+
+00:08:43.280 --> 00:08:46.000
+À toi. Ajoute un écran, recharge la page,
+
+00:08:46.000 --> 00:08:48.380
+et vérifie que le compteur vaut toujours un.
+
+00:08:48.380 --> 00:08:50.652
+Et réfléchis à la question bonus.
+
+00:08:51.252 --> 00:08:53.980
+Mets la vidéo en pause, écris ton test,
+
+00:08:53.980 --> 00:08:55.585
+puis reviens pour la correction.
+
+00:09:00.585 --> 00:09:05.580
+Voici la correction. La première vérification prouve que l'ajout a bien eu lieu avant
+
+00:09:05.580 --> 00:09:10.780
+de recharger. Sinon, en cas d'échec, tu ne saurais pas si c'est l'ajout ou la sauvegarde
+
+00:09:10.780 --> 00:09:11.577
+qui est cassé.
+
+00:09:12.177 --> 00:09:14.529
+Puis on recharge, et on vérifie encore.
+
+00:09:14.529 --> 00:09:17.960
+Retiens de ce module : une action imite un geste,
+
+00:09:17.960 --> 00:09:22.560
+une assertion prouve un résultat, et un clic refusé est souvent un vrai défaut.
+
+00:09:22.560 --> 00:09:25.380
+Au prochain module, on prend le contrôle du réseau,
+
+00:09:25.380 --> 00:09:27.523
+pour fabriquer des pannes à la demande.

@@ -1,0 +1,562 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.180
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.180 --> 00:00:06.420
+Un test rouge n'est pas un problème.
+
+00:00:06.420 --> 00:00:08.840
+C'est une information. Dans ce module,
+
+00:00:08.840 --> 00:00:11.260
+on apprend à lire cette information calmement,
+
+00:00:11.260 --> 00:00:15.520
+avec de vrais échecs, puis on s'attaque au cauchemar de toutes les équipes :
+
+00:00:15.520 --> 00:00:17.567
+le test qui passe un jour sur deux.
+
+00:00:18.567 --> 00:00:21.660
+Quand un test échoue, suis toujours le même chemin.
+
+00:00:21.660 --> 00:00:24.017
+Il évite de modifier du code au hasard.
+
+00:00:24.617 --> 00:00:26.360
+Un, lis le message en entier.
+
+00:00:26.360 --> 00:00:28.275
+Que voulait le test ? Qu'a-t-il reçu ?
+
+00:00:28.875 --> 00:00:32.016
+Deux, regarde la capture. Trois, remonte le journal :
+
+00:00:32.016 --> 00:00:34.227
+quelle est la dernière étape réussie ?
+
+00:00:34.827 --> 00:00:37.600
+Et quatre, la question décisive : qui a tort ?
+
+00:00:37.600 --> 00:00:39.640
+Le test, ou l'application ?
+
+00:00:39.640 --> 00:00:41.660
+Si c'est le test, tu le corriges.
+
+00:00:41.660 --> 00:00:43.800
+Si c'est l'application, tu ouvres un ticket,
+
+00:00:43.800 --> 00:00:45.900
+et tu laisses le test rouge.
+
+00:00:45.900 --> 00:00:47.181
+Il fait son travail.
+
+00:00:48.181 --> 00:00:52.300
+Commençons par un échec simple, fabriqué pour l'exercice.
+
+00:00:52.300 --> 00:00:55.220
+Il est dans le dossier « débogage » des travaux pratiques,
+
+00:00:55.220 --> 00:00:56.603
+séparé des vrais tests.
+
+00:00:57.203 --> 00:00:59.899
+On ajoute deux claviers, puis on ouvre le panier.
+
+00:01:00.499 --> 00:01:03.660
+Et on attend quarante-neuf euros quatre-vingt-dix.
+
+00:01:03.660 --> 00:01:07.060
+Tu vois déjà le souci ? C'est le prix d'un seul clavier.
+
+00:01:07.060 --> 00:01:09.100
+Faisons comme si on ne l'avait pas remarqué,
+
+00:01:09.100 --> 00:01:11.427
+et lisons la réponse de Cypress.
+
+00:01:12.427 --> 00:01:15.160
+La coche a disparu. À la place, un numéro,
+
+00:01:15.160 --> 00:01:17.756
+puis le bilan : zéro réussite, un échec.
+
+00:01:18.356 --> 00:01:21.520
+Cypress a réessayé pendant quatre secondes.
+
+00:01:21.520 --> 00:01:23.980
+Ce n'est donc pas une question de lenteur :
+
+00:01:23.980 --> 00:01:26.065
+la valeur n'est jamais devenue la bonne.
+
+00:01:26.665 --> 00:01:30.740
+Voici le cœur du message. Le signe moins montre la valeur reçue,
+
+00:01:30.740 --> 00:01:34.100
+celle de la page. Le signe plus montre la valeur attendue,
+
+00:01:34.100 --> 00:01:36.880
+celle du test. Beaucoup de gens les inversent,
+
+00:01:36.880 --> 00:01:37.818
+alors prends le temps.
+
+00:01:38.418 --> 00:01:41.500
+Enfin, l'endroit exact : le fichier, la ligne huit,
+
+00:01:41.500 --> 00:01:42.712
+la colonne vingt et un.
+
+00:01:43.712 --> 00:01:45.900
+Cypress a photographié ce moment.
+
+00:01:45.900 --> 00:01:48.180
+À gauche, la ligne rouge répète l'écart.
+
+00:01:48.180 --> 00:01:50.681
+Au-dessus, toutes les étapes ont réussi.
+
+00:01:51.281 --> 00:01:55.559
+À droite, la page. Deux claviers, quatre-vingt-dix-neuf euros quatre-vingts.
+
+00:01:55.559 --> 00:01:59.360
+Fais le calcul : deux fois quarante-neuf quatre-vingt-dix,
+
+00:01:59.360 --> 00:02:01.671
+cela fait bien quatre-vingt-dix-neuf quatre-vingts.
+
+00:02:02.271 --> 00:02:05.000
+La page a raison, et le test a tort.
+
+00:02:05.000 --> 00:02:07.160
+On corrige donc la valeur attendue.
+
+00:02:07.160 --> 00:02:09.780
+Mais on la corrige parce qu'on a fait le calcul,
+
+00:02:09.780 --> 00:02:12.460
+pas parce qu'on a copié ce qui était affiché.
+
+00:02:12.460 --> 00:02:15.800
+La nuance est énorme. Copier la valeur reçue,
+
+00:02:15.800 --> 00:02:18.808
+c'est transformer un détecteur de défauts en décoration.
+
+00:02:19.808 --> 00:02:21.920
+Six messages reviennent sans arrêt.
+
+00:02:21.920 --> 00:02:24.498
+Apprends à les traduire, et tu gagneras des heures.
+
+00:02:25.098 --> 00:02:28.500
+Une valeur différente : relis la règle du produit.
+
+00:02:28.500 --> 00:02:33.140
+Un élément introuvable : vérifie son nom dans la liste donnée par Cypress.
+
+00:02:33.140 --> 00:02:35.744
+Plusieurs éléments : précise ton sélecteur.
+
+00:02:36.344 --> 00:02:39.180
+Un bouton couvert : attends la fin du chargement,
+
+00:02:39.180 --> 00:02:41.760
+ou déclare un défaut. Aucun appel vu :
+
+00:02:41.760 --> 00:02:43.225
+ta règle arrive trop tard.
+
+00:02:43.825 --> 00:02:48.440
+Et « is not a function » : soit tu as oublié d'importer une commande,
+
+00:02:48.440 --> 00:02:51.030
+soit tu as rangé un résultat dans un « const ».
+
+00:02:52.030 --> 00:02:54.685
+Quand le message ne suffit pas, tu as cinq outils.
+
+00:02:55.285 --> 00:02:57.700
+Le premier est dans le mode ouvert.
+
+00:02:57.700 --> 00:03:01.420
+Survole une ligne du journal, et la page revient à cet instant.
+
+00:03:01.420 --> 00:03:03.249
+Clique dessus pour figer l'image.
+
+00:03:03.849 --> 00:03:06.680
+« Cy point pause » arrête le test où tu veux.
+
+00:03:06.680 --> 00:03:08.852
+Tu avances ensuite une commande à la fois.
+
+00:03:09.452 --> 00:03:12.700
+« Cy point log » écrit une phrase dans le journal.
+
+00:03:12.700 --> 00:03:15.338
+C'est très utile pour découper un long parcours.
+
+00:03:15.938 --> 00:03:18.580
+« It point only » lance un seul test.
+
+00:03:18.580 --> 00:03:20.399
+Pense à l'enlever avant de partager.
+
+00:03:20.999 --> 00:03:23.360
+Et la vidéo, si tu l'as activée.
+
+00:03:23.360 --> 00:03:27.180
+Un échec sur un serveur, la nuit, sans personne devant l'écran :
+
+00:03:27.180 --> 00:03:28.800
+la vidéo est ton seul témoin.
+
+00:03:29.800 --> 00:03:32.320
+Voici maintenant l'ennemi : le test instable,
+
+00:03:32.320 --> 00:03:34.020
+qu'on appelle « flaky » en anglais.
+
+00:03:34.020 --> 00:03:38.357
+Il passe, il échoue, il repasse, et personne n'a touché au code.
+
+00:03:38.957 --> 00:03:41.860
+Un seul test instable paraît anodin.
+
+00:03:41.860 --> 00:03:43.640
+Mais il abîme la confiance.
+
+00:03:43.640 --> 00:03:47.160
+On relance, on hausse les épaules, on dit « c'est encore lui ».
+
+00:03:47.160 --> 00:03:49.440
+Et le jour où il signale un vrai défaut,
+
+00:03:49.440 --> 00:03:53.367
+plus personne ne regarde. C'est l'histoire du garçon qui criait au loup.
+
+00:03:54.367 --> 00:03:57.420
+Pour bien comprendre, on va en fabriquer un.
+
+00:03:57.420 --> 00:04:00.747
+Le serveur répond après environ quatre cents millisecondes.
+
+00:04:01.347 --> 00:04:04.240
+Le test attend quatre cent cinq millisecondes.
+
+00:04:04.240 --> 00:04:07.283
+C'est un pari, avec cinq millisecondes de marge.
+
+00:04:07.883 --> 00:04:09.860
+Puis il compte les produits dans un « then ».
+
+00:04:09.860 --> 00:04:11.960
+Et « then » ne réessaie pas.
+
+00:04:11.960 --> 00:04:13.996
+Il regarde une fois, au mauvais moment.
+
+00:04:14.596 --> 00:04:18.000
+La boucle, en haut, répète le test dix fois.
+
+00:04:18.000 --> 00:04:22.320
+C'est une excellente technique pour mesurer la stabilité d'un test suspect.
+
+00:04:22.320 --> 00:04:24.509
+Retire-la une fois l'enquête terminée.
+
+00:04:25.509 --> 00:04:29.180
+Voici le résultat réel. Le même code, dix fois de suite,
+
+00:04:29.180 --> 00:04:32.348
+sur la même machine. Un succès, neuf échecs.
+
+00:04:32.948 --> 00:04:35.700
+Et le message donne la cause : zéro trouvé,
+
+00:04:35.700 --> 00:04:38.408
+quatre attendus. Les produits n'étaient pas encore là.
+
+00:04:39.008 --> 00:04:41.640
+Chez toi, les nombres seront différents.
+
+00:04:41.640 --> 00:04:45.260
+Ils dépendent de la vitesse de ton ordinateur à cet instant.
+
+00:04:45.260 --> 00:04:48.020
+C'est la vraie signature d'un test instable :
+
+00:04:48.020 --> 00:04:50.736
+le résultat dépend de la météo, pas du code.
+
+00:04:51.736 --> 00:04:56.180
+La tentation, c'est de demander à Cypress de réessayer le test entier.
+
+00:04:56.180 --> 00:04:58.124
+Essayons, avec trois relances.
+
+00:04:58.724 --> 00:05:01.672
+Le premier essai échoue quatre fois : rien à faire.
+
+00:05:02.272 --> 00:05:04.760
+Le dernier échoue une fois, puis passe.
+
+00:05:04.760 --> 00:05:06.400
+Dans le bilan, il est vert.
+
+00:05:06.400 --> 00:05:08.209
+Qui verra qu'il a échoué juste avant ?
+
+00:05:08.809 --> 00:05:11.440
+Au total, quatre réussites au lieu d'une,
+
+00:05:11.440 --> 00:05:14.160
+et vingt-trois secondes au lieu de six.
+
+00:05:14.160 --> 00:05:16.960
+On a payé plus cher pour cacher une partie du problème.
+
+00:05:16.960 --> 00:05:21.240
+Une relance peut éviter de bloquer une équipe un vendredi soir.
+
+00:05:21.240 --> 00:05:22.555
+Elle ne répare jamais rien.
+
+00:05:23.555 --> 00:05:26.420
+Un petit calcul montre bien le danger.
+
+00:05:26.420 --> 00:05:29.350
+On suppose que chaque essai est indépendant des autres.
+
+00:05:29.950 --> 00:05:33.280
+Un test qui échoue une fois sur dix est déjà gênant.
+
+00:05:33.280 --> 00:05:36.420
+Avec deux relances, il paraît vert presque tout le temps.
+
+00:05:36.420 --> 00:05:38.204
+Le problème devient invisible.
+
+00:05:38.804 --> 00:05:40.880
+Et regarde la dernière ligne.
+
+00:05:40.880 --> 00:05:44.320
+Un test qui échoue une fois sur deux est complètement cassé.
+
+00:05:44.320 --> 00:05:48.000
+Avec deux relances, il paraît vert près de neuf fois sur dix.
+
+00:05:48.000 --> 00:05:51.580
+Si ton équipe utilise des relances, compte-les chaque semaine.
+
+00:05:51.580 --> 00:05:55.044
+Quand le nombre monte, on répare avant d'ajouter de nouveaux tests.
+
+00:05:56.044 --> 00:06:00.700
+Et voici le remède. Une seule ligne remplace la pause et la lecture unique.
+
+00:06:00.700 --> 00:06:04.525
+On demande quatre produits, et Cypress regarde jusqu'à les voir.
+
+00:06:05.125 --> 00:06:07.720
+Résultat réel : dix réussites sur dix,
+
+00:06:07.720 --> 00:06:10.747
+en cinq secondes. C'est plus rapide, et c'est stable.
+
+00:06:10.747 --> 00:06:13.580
+Dix succès ne sont pas une preuve absolue.
+
+00:06:13.580 --> 00:06:17.060
+Mais la cause a disparu : il n'y a plus de pari sur la durée.
+
+00:06:17.060 --> 00:06:19.000
+C'est cela, guérir un test.
+
+00:06:19.000 --> 00:06:21.446
+On ne le relance pas, on supprime le hasard.
+
+00:06:22.446 --> 00:06:25.600
+Dans la vraie vie, les causes sont presque toujours les mêmes.
+
+00:06:25.600 --> 00:06:26.638
+Lisons la table.
+
+00:06:27.238 --> 00:06:30.439
+La pause fixe et la lecture unique, on vient de les voir.
+
+00:06:31.039 --> 00:06:34.740
+Les données partagées : deux tests modifient le même panier.
+
+00:06:34.740 --> 00:06:37.771
+L'échec dépend de l'ordre, ou n'arrive qu'en parallèle.
+
+00:06:38.371 --> 00:06:41.832
+La date : un test écrit en janvier casse en février.
+
+00:06:41.832 --> 00:06:45.619
+Fige l'horloge. Un service extérieur en panne : simule-le.
+
+00:06:46.219 --> 00:06:50.500
+Et ne l'oublie jamais : parfois, l'instabilité est dans l'application.
+
+00:06:50.500 --> 00:06:55.199
+Un défaut qui touche un client sur dix ressemble trait pour trait à un test instable.
+
+00:06:56.199 --> 00:06:59.660
+Un exemple pour la date, car ce cas surprend toujours.
+
+00:06:59.660 --> 00:07:02.280
+Une promotion se termine le trente et un du mois,
+
+00:07:02.280 --> 00:07:04.741
+et ton test tombe chaque premier du mois.
+
+00:07:05.341 --> 00:07:08.260
+« Cy point clock » remplace l'horloge de la page,
+
+00:07:08.260 --> 00:07:11.540
+avant l'ouverture. Ici, on fige seulement la date,
+
+00:07:11.540 --> 00:07:15.140
+au quinze janvier. Les minuteurs continuent de tourner,
+
+00:07:15.140 --> 00:07:17.219
+donc la page fonctionne normalement.
+
+00:07:17.819 --> 00:07:20.100
+La page croit vraiment être ce jour-là,
+
+00:07:20.100 --> 00:07:23.240
+et ton test donnera le même résultat dans dix ans.
+
+00:07:23.240 --> 00:07:26.060
+Attention, seul le navigateur est trompé.
+
+00:07:26.060 --> 00:07:28.645
+Le serveur, lui, garde la vraie date.
+
+00:07:29.645 --> 00:07:33.215
+Pour trouver la cause, pose les bonnes questions dans le bon ordre.
+
+00:07:33.815 --> 00:07:36.720
+D'abord, lance le test tout seul, vingt fois.
+
+00:07:36.720 --> 00:07:37.550
+Échoue-t-il encore ?
+
+00:07:38.150 --> 00:07:40.760
+Si oui, la cause est dans le test lui-même.
+
+00:07:40.760 --> 00:07:44.789
+Regarde le réseau, puis les pauses, les lectures uniques et l'horloge.
+
+00:07:45.389 --> 00:07:48.720
+S'il passe toujours seul, mais échoue avec les autres,
+
+00:07:48.720 --> 00:07:50.145
+cherche une donnée partagée.
+
+00:07:50.745 --> 00:07:54.444
+Et s'il n'échoue que sur le serveur, compare les deux machines :
+
+00:07:54.444 --> 00:07:57.005
+navigateur, taille d'écran, vitesse, langue,
+
+00:07:57.005 --> 00:07:57.859
+fuseau horaire.
+
+00:07:58.859 --> 00:08:01.320
+Question. Un test échoue une fois sur dix,
+
+00:08:01.320 --> 00:08:03.180
+et seulement sur le serveur.
+
+00:08:03.180 --> 00:08:04.860
+Quelle est ta première action ?
+
+00:08:04.860 --> 00:08:06.760
+A, passer les relances à cinq.
+
+00:08:06.760 --> 00:08:09.320
+B, télécharger la capture et la vidéo.
+
+00:08:09.320 --> 00:08:10.822
+C, supprimer le test.
+
+00:08:11.422 --> 00:08:13.777
+Pense à un enquêteur qui arrive sur les lieux.
+
+00:08:20.377 --> 00:08:22.900
+Réponse B. On commence par les indices.
+
+00:08:22.900 --> 00:08:25.740
+Ensuite, on répète le test en boucle pour mesurer,
+
+00:08:25.740 --> 00:08:28.680
+puis on cherche la cause. Avec cinq relances,
+
+00:08:28.680 --> 00:08:31.420
+le test paraîtrait vert, et tu ne saurais plus rien.
+
+00:08:31.420 --> 00:08:34.640
+Et le supprimer, c'est débrancher l'alarme parce qu'elle sonne.
+
+00:08:34.640 --> 00:08:36.960
+Si vraiment il bloque l'équipe, mets-le de côté,
+
+00:08:36.960 --> 00:08:39.498
+avec un responsable et une date limite.
+
+00:08:40.498 --> 00:08:43.460
+À toi de mener l'enquête. Ce test passe souvent,
+
+00:08:43.460 --> 00:08:45.847
+mais pas toujours. Il ouvre les produits,
+
+00:08:45.847 --> 00:08:49.520
+attend une seconde, clique sur le premier bouton en forçant,
+
+00:08:49.520 --> 00:08:50.667
+puis lit le compteur.
+
+00:08:51.267 --> 00:08:54.080
+Mets la vidéo en pause. Trouve trois faiblesses,
+
+00:08:54.080 --> 00:08:55.453
+et propose ta version.
+
+00:09:00.453 --> 00:09:03.040
+Première faiblesse, la pause d'une seconde :
+
+00:09:03.040 --> 00:09:06.851
+on la supprime, car la recherche du bouton attend toute seule.
+
+00:09:06.851 --> 00:09:10.460
+Deuxième, le premier bouton venu, avec un clic forcé :
+
+00:09:10.460 --> 00:09:12.952
+on nomme le produit, et on laisse les contrôles.
+
+00:09:13.552 --> 00:09:15.960
+Troisième, la lecture unique dans « then » :
+
+00:09:15.960 --> 00:09:17.500
+on la remplace par « should ».
+
+00:09:18.100 --> 00:09:21.380
+Retiens de ce module : on lit le message en entier,
+
+00:09:21.380 --> 00:09:25.040
+on demande qui a tort, et on supprime le hasard au lieu de relancer.
+
+00:09:25.040 --> 00:09:29.920
+Dernier module, dernière étape : faire tourner tout cela automatiquement,
+
+00:09:29.920 --> 00:09:32.712
+avec des rapports que ton équipe lira vraiment.

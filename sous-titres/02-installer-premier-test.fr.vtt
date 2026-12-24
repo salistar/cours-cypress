@@ -1,0 +1,541 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.480
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.480 --> 00:00:08.660
+Dans ce module, on installe Cypress, on écrit un premier test,
+
+00:00:08.660 --> 00:00:12.473
+et on provoque trois pannes classiques pour apprendre à les réparer sans stress.
+
+00:00:13.473 --> 00:00:18.640
+Avant de taper une commande, regardons ce qui va arriver sur ton ordinateur.
+
+00:00:18.640 --> 00:00:22.701
+La plupart des pannes d'installation viennent d'une confusion entre ces morceaux.
+
+00:00:23.301 --> 00:00:26.900
+À la base, il y a Node point J S, et N P M,
+
+00:00:26.900 --> 00:00:29.060
+l'outil qui télécharge les paquets JavaScript.
+
+00:00:29.060 --> 00:00:31.807
+Cypress seize demande Node vingt-deux,
+
+00:00:31.807 --> 00:00:34.490
+vingt-quatre ou une version plus récente.
+
+00:00:35.090 --> 00:00:37.860
+Ensuite, deux choses portent le même nom.
+
+00:00:37.860 --> 00:00:41.660
+Le paquet Cypress, tout petit, est installé dans ton projet.
+
+00:00:41.660 --> 00:00:44.140
+Le programme Cypress, beaucoup plus gros,
+
+00:00:44.140 --> 00:00:48.743
+environ six cents mégaoctets, est rangé dans un cache partagé par tous tes projets.
+
+00:00:49.343 --> 00:00:54.045
+Enfin, Cypress utilise les navigateurs déjà présents sur ton ordinateur.
+
+00:00:54.045 --> 00:00:56.970
+Tes tests, eux, sont de simples fichiers texte,
+
+00:00:56.970 --> 00:00:59.843
+dont le nom finit par point C Y point J S.
+
+00:01:00.843 --> 00:01:04.030
+Ouvre PowerShell, le terminal de Windows.
+
+00:01:04.030 --> 00:01:06.421
+Tu n'as pas besoin du mode administrateur.
+
+00:01:07.021 --> 00:01:11.590
+Les deux premières commandes affichent la version de Node et celle de N P M.
+
+00:01:11.590 --> 00:01:16.630
+Si tu lis « node n'est pas reconnu », installe la version L T S depuis le site officiel
+
+00:01:16.630 --> 00:01:19.645
+de Node, puis ferme et rouvre le terminal.
+
+00:01:19.645 --> 00:01:22.801
+L T S veut dire version stable, maintenue longtemps.
+
+00:01:23.401 --> 00:01:26.850
+La dernière commande marchera après l'installation.
+
+00:01:26.850 --> 00:01:29.890
+Les deux premières lignes doivent porter le même numéro,
+
+00:01:29.890 --> 00:01:33.630
+ici seize point sept. Si la seconde dit « not installed »,
+
+00:01:33.630 --> 00:01:36.996
+seul le petit paquet est là, et il manque le gros programme.
+
+00:01:37.996 --> 00:01:41.070
+Voici toute l'installation, en six commandes.
+
+00:01:41.070 --> 00:01:44.590
+Les lignes d'information de N P M ont été réduites,
+
+00:01:44.590 --> 00:01:46.082
+mais les sorties sont réelles.
+
+00:01:46.682 --> 00:01:51.910
+On crée un dossier, on entre dedans, puis on crée le fichier package point JSON.
+
+00:01:51.910 --> 00:01:54.408
+C'est la carte d'identité du projet : son nom,
+
+00:01:54.408 --> 00:01:55.917
+ses scripts, ses paquets.
+
+00:01:56.517 --> 00:02:00.970
+Cette commande déclare que les fichiers JavaScript utilisent la forme moderne,
+
+00:02:00.970 --> 00:02:03.990
+avec import et export. Elle n'affiche rien,
+
+00:02:03.990 --> 00:02:07.051
+et c'est normal : silence veut souvent dire succès.
+
+00:02:07.651 --> 00:02:10.790
+Puis on installe Cypress et un paquet de rapport.
+
+00:02:10.790 --> 00:02:14.753
+L'option « save dev » note que ce sont des outils de développement.
+
+00:02:14.753 --> 00:02:17.370
+N P M peut ajouter des lignes « warn ».
+
+00:02:17.370 --> 00:02:19.809
+Ce sont des avertissements, pas des erreurs.
+
+00:02:20.409 --> 00:02:23.370
+Enfin, on vérifie. Cypress démarre une fois,
+
+00:02:23.370 --> 00:02:26.550
+sans fenêtre, et répond « Verified Cypress ».
+
+00:02:26.550 --> 00:02:28.961
+Tu as ta preuve : le programme fonctionne.
+
+00:02:29.961 --> 00:02:33.010
+Un projet Cypress a toujours la même forme.
+
+00:02:33.010 --> 00:02:36.200
+Si tu la connais, tu te repères dans n'importe quelle équipe.
+
+00:02:36.800 --> 00:02:39.030
+La configuration est à la racine.
+
+00:02:39.030 --> 00:02:41.890
+Les tests sont dans le dossier e deux e,
+
+00:02:41.890 --> 00:02:45.241
+un raccourci pour « end to end », c'est-à-dire de bout en bout.
+
+00:02:45.841 --> 00:02:49.270
+Les données ont leur dossier, les commandes partagées aussi,
+
+00:02:49.270 --> 00:02:51.610
+et les objets de page également.
+
+00:02:51.610 --> 00:02:54.022
+On remplira ces dossiers au fil des modules.
+
+00:02:54.622 --> 00:02:58.410
+Les captures et les vidéos sont fabriquées à chaque lancement.
+
+00:02:58.410 --> 00:03:02.330
+Elles ne vont jamais dans Git, l'outil qui garde l'historique du code.
+
+00:03:02.330 --> 00:03:05.363
+On les liste dans un fichier nommé point gitignore.
+
+00:03:06.363 --> 00:03:08.810
+Voici une configuration simple.
+
+00:03:08.810 --> 00:03:12.868
+La version complète, avec le rapport, est dans les travaux pratiques.
+
+00:03:13.468 --> 00:03:18.290
+On choisit Chrome. Sans cette ligne, Cypress peut utiliser Electron,
+
+00:03:18.290 --> 00:03:21.870
+un navigateur interne que tes utilisateurs n'ont pas.
+
+00:03:21.870 --> 00:03:25.744
+Il est déprécié comme navigateur de test depuis la version seize.
+
+00:03:26.344 --> 00:03:28.810
+Ici, on demande un film de chaque fichier,
+
+00:03:28.810 --> 00:03:30.950
+et une photo de chaque échec.
+
+00:03:30.950 --> 00:03:33.673
+La photo est active par défaut, pas la vidéo.
+
+00:03:34.273 --> 00:03:37.850
+On fixe la taille de la page, pour que tout le monde voie la même chose.
+
+00:03:37.850 --> 00:03:41.210
+Et on met les relances à zéro : pour apprendre,
+
+00:03:41.210 --> 00:03:42.764
+on veut voir les vrais échecs.
+
+00:03:43.364 --> 00:03:46.410
+L'adresse de base évite de la répéter partout.
+
+00:03:46.410 --> 00:03:49.770
+Si le site change d'adresse, tu modifies une seule ligne.
+
+00:03:49.770 --> 00:03:54.070
+Le motif dit où chercher les tests : tous les fichiers du dossier e deux e,
+
+00:03:54.070 --> 00:03:55.552
+même dans les sous-dossiers.
+
+00:03:56.552 --> 00:03:58.710
+On crée maintenant le premier fichier de test,
+
+00:03:58.710 --> 00:04:00.719
+dans le dossier e deux e.
+
+00:04:01.319 --> 00:04:03.130
+Le mot « it » déclare le test.
+
+00:04:03.130 --> 00:04:05.350
+Entre guillemets, son titre.
+
+00:04:05.350 --> 00:04:07.690
+C'est cette phrase que tu liras dans le rapport,
+
+00:04:07.690 --> 00:04:11.047
+alors écris un résultat attendu, pas « test numéro un ».
+
+00:04:11.647 --> 00:04:13.570
+On ouvre la page d'accueil.
+
+00:04:13.570 --> 00:04:17.919
+Une simple barre oblique suffit, car l'adresse de base est dans la configuration.
+
+00:04:18.519 --> 00:04:21.730
+On vérifie le titre de l'onglet du navigateur.
+
+00:04:21.730 --> 00:04:24.510
+Le mot « equal » demande une égalité exacte,
+
+00:04:24.510 --> 00:04:25.597
+au caractère près.
+
+00:04:26.197 --> 00:04:29.550
+Enfin, on cherche un titre visible nommé « Connexion ».
+
+00:04:29.550 --> 00:04:33.130
+Le mot anglais « heading » désigne un titre de page.
+
+00:04:33.130 --> 00:04:37.624
+La vérification « be visible » exige qu'un utilisateur puisse le voir.
+
+00:04:38.624 --> 00:04:42.630
+On lance ce seul fichier. L'option « spec » choisit le fichier.
+
+00:04:42.630 --> 00:04:45.630
+Un « spec », c'est simplement un fichier de test.
+
+00:04:45.630 --> 00:04:48.985
+Les cadres ont été retirés ici pour la lisibilité.
+
+00:04:49.585 --> 00:04:52.210
+La première ligne vient du site d'entraînement,
+
+00:04:52.210 --> 00:04:54.290
+démarré par la configuration.
+
+00:04:54.290 --> 00:04:57.950
+Sur mes captures, il utilise le port quatre mille trois cent deux.
+
+00:04:57.950 --> 00:05:00.548
+Chez toi, ce sera quatre mille trois cents.
+
+00:05:01.148 --> 00:05:03.650
+Le mot « headless » veut dire sans fenêtre.
+
+00:05:03.650 --> 00:05:06.412
+Le navigateur travaille, mais tu ne le vois pas.
+
+00:05:07.012 --> 00:05:10.830
+La coche indique un test réussi, suivi de son titre.
+
+00:05:10.830 --> 00:05:13.045
+Le tout a pris moins d'un quart de seconde.
+
+00:05:13.645 --> 00:05:16.830
+Et voici la phrase à chercher : « All specs passed ».
+
+00:05:16.830 --> 00:05:18.370
+Tous les fichiers sont verts.
+
+00:05:18.370 --> 00:05:20.219
+Bravo, ton installation est prouvée.
+
+00:05:21.219 --> 00:05:23.890
+Voici la page que ce test vient de contrôler.
+
+00:05:23.890 --> 00:05:28.626
+Le grand titre « Connexion », c'est celui que notre troisième étape a trouvé.
+
+00:05:29.226 --> 00:05:32.990
+En dessous, un formulaire avec une adresse et un mot de passe.
+
+00:05:32.990 --> 00:05:35.370
+On l'utilisera dans les prochains modules.
+
+00:05:35.370 --> 00:05:37.910
+Le compte d'essai est écrit sur la page :
+
+00:05:37.910 --> 00:05:40.872
+il est public et n'ouvre rien d'autre que ce site local.
+
+00:05:41.872 --> 00:05:45.235
+Cypress a deux modes, et on utilise les deux chaque jour.
+
+00:05:45.835 --> 00:05:48.950
+Le mode ouvert, avec la commande « cypress open »,
+
+00:05:48.950 --> 00:05:52.390
+affiche une fenêtre. Tu choisis un navigateur,
+
+00:05:52.390 --> 00:05:55.110
+puis un fichier. À chaque enregistrement,
+
+00:05:55.110 --> 00:05:57.030
+le test se relance tout seul.
+
+00:05:57.030 --> 00:06:00.848
+C'est l'endroit idéal pour écrire un test et comprendre une erreur.
+
+00:06:01.448 --> 00:06:04.470
+Le mode exécution, avec « cypress run »,
+
+00:06:04.470 --> 00:06:06.170
+travaille dans le terminal.
+
+00:06:06.170 --> 00:06:10.330
+Il lance tout, produit le rapport, puis s'arrête avec un code de sortie.
+
+00:06:10.330 --> 00:06:13.650
+C'est ce mode qu'utilise un serveur d'intégration continue.
+
+00:06:13.650 --> 00:06:17.654
+Règle simple : j'écris avec open, je contrôle avec run.
+
+00:06:18.654 --> 00:06:21.710
+Personne n'aime retenir de longues commandes.
+
+00:06:21.710 --> 00:06:26.043
+On les range donc dans la partie « scripts » du fichier package point JSON.
+
+00:06:26.643 --> 00:06:29.730
+Désormais, « npm test » lance toute la suite,
+
+00:06:29.730 --> 00:06:33.450
+et « npm run ouvrir » affiche la fenêtre.
+
+00:06:33.450 --> 00:06:36.870
+Un nouveau collègue découvre le projet en lisant ces quatre lignes,
+
+00:06:36.870 --> 00:06:41.360
+et le serveur d'intégration utilise exactement les mêmes commandes que toi.
+
+00:06:42.360 --> 00:06:45.370
+Passons aux pannes. Elles ont été provoquées exprès,
+
+00:06:45.370 --> 00:06:47.309
+pour te montrer les vrais messages.
+
+00:06:47.909 --> 00:06:52.430
+Première panne : aucune version de Cypress n'est installée dans ce dossier.
+
+00:06:52.430 --> 00:06:55.450
+Le paquet est là, mais le gros programme manque.
+
+00:06:55.450 --> 00:07:01.355
+Cela arrive quand un antivirus, un proxy ou une règle de N P M a bloqué le téléchargement.
+
+00:07:01.955 --> 00:07:04.682
+La solution est écrite juste en dessous :
+
+00:07:04.682 --> 00:07:07.530
+lancer « npx cypress install ».
+
+00:07:07.530 --> 00:07:09.610
+Lis toujours un message jusqu'au bout.
+
+00:07:09.610 --> 00:07:12.149
+Très souvent, il contient sa propre réponse.
+
+00:07:13.149 --> 00:07:17.508
+Deuxième panne : on vise volontairement une adresse où aucun site ne tourne.
+
+00:07:18.108 --> 00:07:21.270
+Cypress vérifie l'adresse avant de commencer.
+
+00:07:21.270 --> 00:07:24.010
+Il réessaie plusieurs fois, puis il s'arrête.
+
+00:07:24.010 --> 00:07:25.645
+Aucun test n'a été lancé.
+
+00:07:26.245 --> 00:07:29.830
+Que faire ? Ouvre cette même adresse dans ton navigateur.
+
+00:07:29.830 --> 00:07:33.910
+Si la page ne s'affiche pas non plus, le problème vient du site ou du port,
+
+00:07:33.910 --> 00:07:36.290
+pas de tes tests. Démarre l'application,
+
+00:07:36.290 --> 00:07:38.410
+ou corrige l'adresse de base.
+
+00:07:38.410 --> 00:07:41.177
+Ne touche pas au code du test : il n'y est pour rien.
+
+00:07:42.177 --> 00:07:45.080
+Troisième panne : aucun fichier de test trouvé.
+
+00:07:45.080 --> 00:07:48.165
+Cypress te montre le chemin exact qu'il a cherché.
+
+00:07:48.165 --> 00:07:50.650
+Compare-le avec le vrai nom du fichier,
+
+00:07:50.650 --> 00:07:53.270
+lettre par lettre. Une faute de frappe,
+
+00:07:53.270 --> 00:07:55.710
+un mauvais dossier, ou une fin de nom oubliée,
+
+00:07:55.710 --> 00:07:57.782
+et le fichier devient invisible.
+
+00:07:58.782 --> 00:08:01.950
+Pour ne pas chercher au hasard, suis toujours le même chemin,
+
+00:08:01.950 --> 00:08:03.903
+du plus bas niveau vers le plus haut.
+
+00:08:04.503 --> 00:08:05.970
+D'abord, est-ce que Node répond ?
+
+00:08:05.970 --> 00:08:07.718
+Sinon, rien ne peut marcher.
+
+00:08:08.318 --> 00:08:11.470
+Ensuite, est-ce que la vérification de Cypress réussit ?
+
+00:08:11.470 --> 00:08:13.753
+Sinon, on réinstalle le programme.
+
+00:08:14.353 --> 00:08:17.790
+Puis, est-ce que le site s'ouvre dans un navigateur normal ?
+
+00:08:17.790 --> 00:08:21.050
+Enfin, si tout est bon mais qu'aucun fichier n'est trouvé,
+
+00:08:21.050 --> 00:08:22.830
+le chemin du test est faux.
+
+00:08:22.830 --> 00:08:26.950
+Il doit être dans le bon dossier, et finir par point C Y point J S.
+
+00:08:27.950 --> 00:08:30.690
+Question. L'installation des paquets a réussi,
+
+00:08:30.690 --> 00:08:34.130
+mais le lancement répond qu'aucune version de Cypress n'est installée.
+
+00:08:34.130 --> 00:08:37.330
+Que fais-tu ? A, tu réinstalles Windows.
+
+00:08:37.330 --> 00:08:40.090
+B, tu lances « npx cypress install ».
+
+00:08:40.090 --> 00:08:42.169
+C, tu changes l'adresse de base.
+
+00:08:42.769 --> 00:08:45.418
+Souviens-toi des deux morceaux qui portent le même nom.
+
+00:08:52.018 --> 00:08:54.730
+Réponse B. Le petit paquet est présent,
+
+00:08:54.730 --> 00:08:56.770
+mais le programme manque dans le cache.
+
+00:08:56.770 --> 00:08:58.730
+Cette commande le télécharge.
+
+00:08:58.730 --> 00:09:02.550
+L'adresse de base n'a rien à voir, car Cypress n'a même pas démarré.
+
+00:09:02.550 --> 00:09:07.653
+Et pour Windows, tu l'avais deviné : on ne casse pas la maison pour changer une ampoule.
+
+00:09:08.653 --> 00:09:11.970
+À toi de jouer. Relance le même test, mais dans Firefox,
+
+00:09:11.970 --> 00:09:16.790
+avec un affichage court. Les options utiles sont sur la diapositive.
+
+00:09:16.790 --> 00:09:20.050
+Pourquoi Firefox ? Parce que son moteur est différent,
+
+00:09:20.050 --> 00:09:22.681
+alors que Chrome et Edge partagent le même.
+
+00:09:23.281 --> 00:09:25.820
+Mets la vidéo en pause, écris ta commande,
+
+00:09:25.820 --> 00:09:27.710
+lance-la, puis reviens comparer.
+
+00:09:32.710 --> 00:09:36.350
+Voici la correction. L'option « browser » choisit Firefox,
+
+00:09:36.350 --> 00:09:38.910
+et « quiet » cache les tableaux.
+
+00:09:38.910 --> 00:09:43.430
+L'accent grave à la fin de la première ligne permet seulement de continuer la commande
+
+00:09:43.430 --> 00:09:44.627
+sur la ligne suivante.
+
+00:09:45.227 --> 00:09:48.250
+Un test réussi, dans un deuxième moteur.
+
+00:09:48.250 --> 00:09:52.070
+On retient trois choses : Cypress, c'est un paquet et un programme.
+
+00:09:52.070 --> 00:09:53.950
+La vraie preuve, c'est un test vert.
+
+00:09:53.950 --> 00:09:56.390
+Et une panne se cherche dans l'ordre.
+
+00:09:56.390 --> 00:10:00.310
+Au prochain module, on apprend à trouver les bons éléments dans une page :
+
+00:10:00.310 --> 00:10:01.277
+les sélecteurs.

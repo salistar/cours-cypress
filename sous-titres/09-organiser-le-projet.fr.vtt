@@ -1,0 +1,568 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.485
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:03.485 --> 00:00:05.957
+Dix tests, tout le monde sait les écrire.
+
+00:00:05.957 --> 00:00:09.120
+Trois cents tests, relus par huit personnes,
+
+00:00:09.120 --> 00:00:11.460
+c'est une autre histoire. Dans ce module,
+
+00:00:11.460 --> 00:00:15.554
+on apprend à ranger le code, pour que la suite reste agréable dans deux ans.
+
+00:00:16.554 --> 00:00:18.800
+Pourquoi organiser ? Parce que le code change,
+
+00:00:18.800 --> 00:00:19.562
+tout le temps.
+
+00:00:20.162 --> 00:00:23.180
+Sans organisation, on copie et on colle.
+
+00:00:23.180 --> 00:00:25.180
+C'est rapide la première semaine.
+
+00:00:25.180 --> 00:00:27.200
+Puis un développeur renomme un bouton,
+
+00:00:27.200 --> 00:00:29.240
+et quarante fichiers deviennent rouges.
+
+00:00:29.240 --> 00:00:31.960
+L'équipe passe la journée à corriger des tests,
+
+00:00:31.960 --> 00:00:33.939
+et finit par ne plus y croire.
+
+00:00:34.539 --> 00:00:39.400
+Avec une bonne organisation, le même changement demande une seule ligne.
+
+00:00:39.400 --> 00:00:42.500
+Et surtout, le test raconte ce que fait l'utilisateur,
+
+00:00:42.500 --> 00:00:44.982
+sans se perdre dans les détails techniques.
+
+00:00:45.982 --> 00:00:48.940
+Voici l'organisation que je te propose.
+
+00:00:48.940 --> 00:00:50.851
+Chaque étage a un seul travail.
+
+00:00:51.451 --> 00:00:55.660
+En haut, les tests. Ils racontent une histoire et portent les vérifications.
+
+00:00:55.660 --> 00:00:58.751
+On ne devrait presque pas y voir de sélecteurs.
+
+00:00:59.351 --> 00:01:01.420
+Ensuite, les objets de page.
+
+00:01:01.420 --> 00:01:03.440
+Chacun connaît un écran : ses éléments,
+
+00:01:03.440 --> 00:01:05.054
+et les gestes possibles.
+
+00:01:05.654 --> 00:01:08.120
+À côté, les commandes personnalisées.
+
+00:01:08.120 --> 00:01:09.820
+Elles contiennent ce qui sert partout,
+
+00:01:09.820 --> 00:01:10.979
+comme la connexion.
+
+00:01:11.579 --> 00:01:13.934
+Et les données restent dans leurs fichiers.
+
+00:01:13.934 --> 00:01:17.040
+Remarque le sens des flèches : elles descendent toujours.
+
+00:01:17.040 --> 00:01:19.500
+Une commande ne doit jamais connaître un test.
+
+00:01:20.500 --> 00:01:22.100
+Commençons par les commandes.
+
+00:01:22.100 --> 00:01:25.461
+Tu en as déjà utilisé plusieurs sans les écrire :
+
+00:01:25.461 --> 00:01:28.624
+« testid », « se connecter », « connexion rapide ».
+
+00:01:29.224 --> 00:01:31.599
+Une bonne commande porte un nom de métier.
+
+00:01:31.599 --> 00:01:33.421
+« Se connecter » est un bon nom.
+
+00:01:33.421 --> 00:01:37.300
+« Cliquer sur le bouton bleu puis attendre » n'en est pas un.
+
+00:01:37.300 --> 00:01:39.960
+Si tu n'arrives pas à lui trouver un nom court,
+
+00:01:39.960 --> 00:01:41.983
+c'est sans doute qu'elle fait trop de choses.
+
+00:01:42.983 --> 00:01:45.880
+On crée la commande avec « commands point add ».
+
+00:01:45.880 --> 00:01:49.080
+D'abord son nom, puis une fonction avec ses paramètres.
+
+00:01:49.680 --> 00:01:52.820
+À l'intérieur, trois gestes : remplir l'adresse,
+
+00:01:52.820 --> 00:01:54.800
+remplir le mot de passe, cliquer.
+
+00:01:54.800 --> 00:01:57.520
+Note qu'il n'y a pas de vérification du résultat.
+
+00:01:57.520 --> 00:02:02.180
+C'est volontaire : la même commande sert pour une connexion réussie et pour un refus.
+
+00:02:02.180 --> 00:02:04.713
+C'est le test qui décide de ce qui doit arriver.
+
+00:02:05.313 --> 00:02:08.680
+Et surtout, n'oublie pas l'import dans le fichier de support.
+
+00:02:08.680 --> 00:02:12.860
+Sans lui, tu liras « cy point se connecter is not a function ».
+
+00:02:12.860 --> 00:02:15.242
+C'est la panne numéro un avec les commandes.
+
+00:02:16.242 --> 00:02:20.324
+Une commande partagée doit être compréhensible sans lire son code.
+
+00:02:20.924 --> 00:02:23.180
+Trois lignes de commentaire suffisent.
+
+00:02:23.180 --> 00:02:26.860
+Elles disent ce que fait la commande, et surtout ce qu'elle ne fait pas.
+
+00:02:26.860 --> 00:02:29.768
+C'est souvent la question que se pose un nouveau collègue.
+
+00:02:30.368 --> 00:02:33.800
+Les deux dernières lignes donnent le type des paramètres.
+
+00:02:33.800 --> 00:02:38.760
+Avec TypeScript, on va plus loin : on déclare la commande dans les types de Cypress,
+
+00:02:38.760 --> 00:02:40.900
+et l'éditeur la propose pendant la frappe.
+
+00:02:40.900 --> 00:02:44.220
+Une erreur de paramètre est alors soulignée tout de suite,
+
+00:02:44.220 --> 00:02:46.392
+avant même de lancer un test.
+
+00:02:47.392 --> 00:02:50.340
+Il existe deux façons d'ajouter une commande,
+
+00:02:50.340 --> 00:02:52.140
+et tu connais déjà la raison.
+
+00:02:52.140 --> 00:02:54.723
+C'est encore la différence entre agir et lire.
+
+00:02:55.323 --> 00:02:58.100
+« Add » crée une commande exécutée une fois.
+
+00:02:58.100 --> 00:02:59.836
+C'est ce qu'il faut pour une connexion.
+
+00:03:00.436 --> 00:03:04.020
+« Add query » crée une requête, que Cypress peut répéter.
+
+00:03:04.020 --> 00:03:05.840
+C'est ce qu'il faut pour trouver un élément.
+
+00:03:05.840 --> 00:03:08.872
+Si tu écrivais « testid » avec « add »,
+
+00:03:08.872 --> 00:03:11.840
+ses vérifications perdraient une partie du réessai.
+
+00:03:11.840 --> 00:03:14.740
+Tu aurais des échecs rares et incompréhensibles,
+
+00:03:14.740 --> 00:03:16.127
+le pire genre d'échec.
+
+00:03:17.127 --> 00:03:20.040
+Deuxième outil de rangement : l'objet de page,
+
+00:03:20.040 --> 00:03:22.280
+ou « page object » en anglais.
+
+00:03:22.280 --> 00:03:24.680
+On le retrouve avec tous les outils de test,
+
+00:03:24.680 --> 00:03:26.677
+donc cette idée te servira partout.
+
+00:03:27.277 --> 00:03:30.320
+Pense à une télécommande. Tu appuies sur « volume plus »,
+
+00:03:30.320 --> 00:03:32.520
+et tu ne sais pas ce qui se passe à l'intérieur.
+
+00:03:32.520 --> 00:03:36.920
+Si le fabricant change les circuits, ton geste reste le même.
+
+00:03:36.920 --> 00:03:40.029
+L'objet de page joue ce rôle entre ton test et l'écran.
+
+00:03:41.029 --> 00:03:43.560
+Voici les deux objets de notre boutique.
+
+00:03:43.560 --> 00:03:46.733
+Pas de classe compliquée : de simples objets suffisent.
+
+00:03:47.333 --> 00:03:50.566
+La page des produits sait s'ouvrir, et elle donne ses cartes.
+
+00:03:51.166 --> 00:03:54.780
+Elle sait aussi ajouter un produit, une ou plusieurs fois.
+
+00:03:54.780 --> 00:03:57.071
+Le nom du produit complète le nom du bouton.
+
+00:03:57.671 --> 00:04:00.523
+La page du panier donne ses lignes et son total.
+
+00:04:01.123 --> 00:04:04.820
+Un détail essentiel : chaque élément est une fonction.
+
+00:04:04.820 --> 00:04:08.020
+À chaque appel, elle fait une recherche toute neuve.
+
+00:04:08.020 --> 00:04:11.580
+Ne range jamais le résultat d'une recherche dans une propriété.
+
+00:04:11.580 --> 00:04:14.996
+Il serait lié à un seul moment, et il vieillirait très mal.
+
+00:04:15.996 --> 00:04:19.234
+Et voici la récompense. Lis ce test à voix haute.
+
+00:04:19.834 --> 00:04:22.799
+Je me connecte, et j'arrive sur la page des produits.
+
+00:04:23.399 --> 00:04:25.740
+Je vois quatre cartes. J'ajoute un écran,
+
+00:04:25.740 --> 00:04:26.587
+et deux souris.
+
+00:04:27.187 --> 00:04:29.480
+J'ouvre le panier. Il y a deux lignes,
+
+00:04:29.480 --> 00:04:31.647
+pour deux cent vingt-huit euros quatre-vingts.
+
+00:04:32.247 --> 00:04:34.640
+Je vide le panier, et il est vide.
+
+00:04:34.640 --> 00:04:37.780
+Même un chef de projet peut relire ce test et dire :
+
+00:04:37.780 --> 00:04:39.620
+oui, c'est bien notre règle.
+
+00:04:39.620 --> 00:04:42.020
+Les vérifications sont restées dans le test,
+
+00:04:42.020 --> 00:04:43.620
+pas dans les objets de page.
+
+00:04:43.620 --> 00:04:46.061
+Ainsi, on voit d'un coup d'œil ce qui est prouvé.
+
+00:04:47.061 --> 00:04:50.040
+Le parcours entier prend environ une seconde.
+
+00:04:50.040 --> 00:04:52.400
+C'est un bon candidat pour un contrôle rapide,
+
+00:04:52.400 --> 00:04:54.020
+qu'on appelle un « smoke test ».
+
+00:04:54.020 --> 00:04:57.300
+L'image vient de l'électronique : on branche l'appareil,
+
+00:04:57.300 --> 00:05:00.549
+et on regarde s'il fume. Quelques parcours vitaux,
+
+00:05:00.549 --> 00:05:03.315
+lancés à chaque changement, avant tout le reste.
+
+00:05:04.315 --> 00:05:10.040
+Prenons un cas d'école. Le service marketing décide que le bouton « Ajouter » s'appellera
+
+00:05:10.040 --> 00:05:11.223
+désormais « Acheter ».
+
+00:05:11.823 --> 00:05:13.980
+Le lendemain matin, la suite est rouge.
+
+00:05:13.980 --> 00:05:17.697
+Et c'est normal : le nom faisait partie de ce qu'on vérifiait.
+
+00:05:18.297 --> 00:05:20.880
+Si le nom est écrit dans quarante tests,
+
+00:05:20.880 --> 00:05:23.260
+quelqu'un va faire un remplacement automatique,
+
+00:05:23.260 --> 00:05:26.821
+et il touchera aussi des endroits qu'il ne fallait pas toucher.
+
+00:05:27.421 --> 00:05:29.960
+Avec notre objet de page, on change un mot,
+
+00:05:29.960 --> 00:05:33.347
+dans un seul fichier. On relance, tout redevient vert.
+
+00:05:33.347 --> 00:05:36.000
+Cinq minutes, au lieu d'une demi-journée.
+
+00:05:36.000 --> 00:05:39.273
+Voilà, très concrètement, ce que rapporte l'organisation.
+
+00:05:40.273 --> 00:05:42.040
+Comment choisir la bonne forme ?
+
+00:05:42.040 --> 00:05:43.083
+Voici ma règle.
+
+00:05:43.683 --> 00:05:46.320
+Ce qui sert partout devient une commande,
+
+00:05:46.320 --> 00:05:48.711
+ou une requête s'il s'agit de trouver un élément.
+
+00:05:49.311 --> 00:05:53.053
+Ce qui appartient à un seul écran va dans son objet de page.
+
+00:05:53.653 --> 00:05:56.340
+Un calcul n'a pas besoin de Cypress.
+
+00:05:56.340 --> 00:06:00.133
+Une fonction ordinaire suffit, et tu peux même la tester à part.
+
+00:06:00.733 --> 00:06:03.740
+Et la dernière ligne est la plus importante.
+
+00:06:03.740 --> 00:06:07.000
+Un geste utilisé une seule fois reste dans le test.
+
+00:06:07.000 --> 00:06:09.000
+Trop ranger, c'est aussi un défaut.
+
+00:06:09.000 --> 00:06:13.659
+Un lecteur ne devrait pas ouvrir cinq fichiers pour comprendre trois lignes.
+
+00:06:14.659 --> 00:06:17.280
+Faisons une revue de code ensemble.
+
+00:06:17.280 --> 00:06:20.220
+Voici un objet de page que l'on rencontre souvent,
+
+00:06:20.220 --> 00:06:21.602
+inventé pour l'exemple.
+
+00:06:22.202 --> 00:06:25.920
+Premier défaut : la recherche est rangée dans une propriété.
+
+00:06:25.920 --> 00:06:28.040
+Elle est lancée à la création de l'objet,
+
+00:06:28.040 --> 00:06:30.620
+parfois avant même l'ouverture de la page.
+
+00:06:30.620 --> 00:06:32.878
+Deuxième défaut : une classe de style.
+
+00:06:33.478 --> 00:06:37.573
+Troisième : un clic forcé, qui cache peut-être un vrai blocage.
+
+00:06:37.573 --> 00:06:40.389
+Quatrième : une pause fixe de cinq secondes.
+
+00:06:40.989 --> 00:06:43.839
+Et la vérification finale ne dit presque rien.
+
+00:06:44.439 --> 00:06:47.020
+La version corrigée tient en deux lignes.
+
+00:06:47.020 --> 00:06:49.720
+Un élément trouvé à la demande, un geste,
+
+00:06:49.720 --> 00:06:53.280
+et c'est tout. L'attente et la vérification seront dans le test,
+
+00:06:53.280 --> 00:06:55.438
+avec le vrai message attendu.
+
+00:06:56.438 --> 00:06:58.480
+Encore un mot sur les fichiers eux-mêmes,
+
+00:06:58.480 --> 00:07:01.349
+car le découpage a un effet sur la vitesse.
+
+00:07:01.949 --> 00:07:03.860
+Un fichier parle d'un seul sujet.
+
+00:07:03.860 --> 00:07:06.688
+Quand le panier change, tu sais lequel ouvrir.
+
+00:07:07.288 --> 00:07:12.240
+Garde-les courts. Plus tard, on répartira les fichiers entre plusieurs machines.
+
+00:07:12.240 --> 00:07:15.080
+Un fichier énorme ne se coupe pas en deux tout seul,
+
+00:07:15.080 --> 00:07:17.219
+et il fera attendre tout le monde.
+
+00:07:17.819 --> 00:07:19.580
+Et donne des noms simples.
+
+00:07:19.580 --> 00:07:22.600
+Un collègue doit trouver le bon fichier en dix secondes,
+
+00:07:22.600 --> 00:07:24.095
+sans te poser la question.
+
+00:07:25.095 --> 00:07:28.140
+L'organisation, ce n'est pas seulement des dossiers.
+
+00:07:28.140 --> 00:07:30.840
+Ce sont aussi des règles, écrites et partagées.
+
+00:07:30.840 --> 00:07:32.149
+En voici cinq.
+
+00:07:32.749 --> 00:07:34.735
+Un titre décrit un comportement.
+
+00:07:34.735 --> 00:07:38.589
+« Un produit épuisé ne peut pas être ajouté » est un bon titre.
+
+00:07:38.589 --> 00:07:40.816
+« Test bouton deux » n'aide personne.
+
+00:07:41.416 --> 00:07:46.340
+Pas de pause fixe, pas de clic forcé, sauf avec une raison écrite en commentaire.
+
+00:07:46.940 --> 00:07:49.280
+Chaque test marche seul. Pour le vérifier,
+
+00:07:49.280 --> 00:07:52.542
+lance-le isolé. S'il échoue, il dépend d'un autre.
+
+00:07:53.142 --> 00:07:55.680
+Le mot « only » lance un seul test.
+
+00:07:55.680 --> 00:07:57.640
+C'est très pratique pendant l'écriture,
+
+00:07:57.640 --> 00:08:01.440
+et dangereux si on l'oublie : toute la suite du fichier est ignorée,
+
+00:08:01.440 --> 00:08:02.728
+et tout paraît vert.
+
+00:08:03.328 --> 00:08:06.660
+Enfin, casse volontairement ce que ton test protège.
+
+00:08:06.660 --> 00:08:09.092
+S'il reste vert, il ne protège rien.
+
+00:08:10.092 --> 00:08:14.660
+Question. Tu veux vérifier que le total vaut deux cent vingt-huit euros quatre-vingts.
+
+00:08:14.660 --> 00:08:16.580
+Où places-tu cette vérification ?
+
+00:08:16.580 --> 00:08:18.600
+A, dans l'objet de page du panier.
+
+00:08:18.600 --> 00:08:20.540
+B, dans la commande de connexion.
+
+00:08:20.540 --> 00:08:22.182
+C, dans le test lui-même.
+
+00:08:22.782 --> 00:08:24.941
+Demande-toi qui connaît la bonne valeur.
+
+00:08:31.541 --> 00:08:36.040
+Réponse C. Cette valeur dépend des produits achetés dans ce test précis.
+
+00:08:36.040 --> 00:08:39.320
+L'objet de page doit seulement donner le total affiché.
+
+00:08:39.320 --> 00:08:43.220
+Si tu mets la valeur dedans, il ne servira plus qu'à un seul test.
+
+00:08:43.220 --> 00:08:47.440
+Quant à la commande de connexion, elle n'a aucune raison de connaître le panier.
+
+00:08:47.440 --> 00:08:48.522
+Chacun son métier.
+
+00:08:49.522 --> 00:08:52.940
+À toi. Ajoute un geste « vider » dans l'objet du panier,
+
+00:08:52.940 --> 00:08:54.920
+puis écris un test qui l'utilise.
+
+00:08:54.920 --> 00:08:58.621
+Attention à bien séparer le geste et la vérification.
+
+00:08:59.221 --> 00:09:03.997
+Mets la vidéo en pause, et essaie d'écrire le test sans aucun sélecteur dedans.
+
+00:09:08.997 --> 00:09:10.960
+Le geste est dans l'objet de page.
+
+00:09:10.960 --> 00:09:13.046
+Une seule ligne, et le nom dit tout.
+
+00:09:13.646 --> 00:09:16.600
+Le test raconte l'histoire : j'ouvre, j'ajoute,
+
+00:09:16.600 --> 00:09:18.030
+j'ouvre le panier, je vide.
+
+00:09:18.630 --> 00:09:20.720
+Et il vérifie deux choses : le message,
+
+00:09:20.720 --> 00:09:22.726
+et le compteur revenu à zéro.
+
+00:09:22.726 --> 00:09:25.840
+Retiens la règle : une commande pour ce qui sert partout,
+
+00:09:25.840 --> 00:09:29.840
+un objet de page pour un écran, et les vérifications dans le test.
+
+00:09:29.840 --> 00:09:32.617
+Au prochain module, on descend d'un étage :
+
+00:09:32.617 --> 00:09:35.660
+tester une API sans page, et un composant tout seul.

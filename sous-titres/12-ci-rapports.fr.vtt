@@ -1,0 +1,559 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.480
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.480 --> 00:00:09.980
+Voici le dernier module. Des tests qui restent sur ton ordinateur ne protègent personne.
+
+00:00:09.980 --> 00:00:12.300
+On va les faire tourner à chaque changement du code,
+
+00:00:12.300 --> 00:00:15.210
+et produire un rapport clair pour toute l'équipe.
+
+00:00:16.210 --> 00:00:19.780
+L'intégration continue, c'est un collègue infatigable.
+
+00:00:19.780 --> 00:00:22.800
+À chaque envoi de code, il récupère le projet,
+
+00:00:22.800 --> 00:00:25.460
+il installe tout depuis zéro, il lance les tests,
+
+00:00:25.460 --> 00:00:27.243
+et il donne son verdict.
+
+00:00:27.843 --> 00:00:29.340
+Pourquoi est-ce si important ?
+
+00:00:29.340 --> 00:00:33.720
+Parce qu'un défaut trouvé cinq minutes après son écriture coûte cinq minutes.
+
+00:00:33.720 --> 00:00:36.060
+Le même défaut trouvé trois semaines plus tard,
+
+00:00:36.060 --> 00:00:39.580
+par un client, coûte une journée, et un peu de confiance.
+
+00:00:39.580 --> 00:00:43.460
+L'outil peut s'appeler Jenkins, GitLab CI ou GitHub Actions.
+
+00:00:43.460 --> 00:00:44.929
+L'idée est toujours la même.
+
+00:00:45.929 --> 00:00:48.303
+Suivons un changement, du début à la fin.
+
+00:00:48.903 --> 00:00:52.060
+Le code arrive. Le serveur installe les paquets,
+
+00:00:52.060 --> 00:00:53.983
+puis vérifie que Cypress démarre.
+
+00:00:54.584 --> 00:00:57.020
+Il lance les tests, exactement comme toi,
+
+00:00:57.020 --> 00:00:58.710
+avec « cypress run ».
+
+00:00:59.310 --> 00:01:02.460
+Il publie les résultats, même si un test a échoué.
+
+00:01:02.460 --> 00:01:04.233
+Surtout si un test a échoué !
+
+00:01:04.833 --> 00:01:09.400
+Enfin, il lit le code de sortie, un simple nombre rendu par la commande.
+
+00:01:09.400 --> 00:01:11.320
+Zéro veut dire que tout est vert.
+
+00:01:11.320 --> 00:01:13.420
+Tout autre nombre bloque la fusion.
+
+00:01:13.420 --> 00:01:17.061
+Pas de débat, pas d'oubli : la règle est la même pour tout le monde.
+
+00:01:18.061 --> 00:01:21.800
+Sur un serveur, on n'utilise pas « npm install »,
+
+00:01:21.800 --> 00:01:26.020
+mais « npm ci ». Cette commande efface les anciens paquets,
+
+00:01:26.020 --> 00:01:30.166
+puis installe exactement les versions notées dans le fichier de verrouillage,
+
+00:01:30.166 --> 00:01:32.097
+package tiret lock point JSON.
+
+00:01:32.697 --> 00:01:34.540
+La différence compte beaucoup.
+
+00:01:34.540 --> 00:01:38.980
+Avec une installation souple, le serveur pourrait prendre une version plus récente que
+
+00:01:38.980 --> 00:01:41.600
+la tienne. Le test échouerait chez lui,
+
+00:01:41.600 --> 00:01:45.700
+et pas chez toi. Avec « npm ci », tout le monde a la même chose.
+
+00:01:45.700 --> 00:01:48.742
+Pense donc à envoyer le fichier de verrouillage dans Git.
+
+00:01:49.342 --> 00:01:52.060
+Puis la vérification, comme au module deux.
+
+00:01:52.060 --> 00:01:55.001
+Si le programme est absent, on le sait tout de suite.
+
+00:01:56.001 --> 00:01:59.960
+Voici le fichier pour GitHub Actions, en deux parties.
+
+00:01:59.960 --> 00:02:02.160
+Il est fourni avec les travaux pratiques.
+
+00:02:02.160 --> 00:02:05.766
+Je précise qu'il n'a pas encore été lancé sur GitHub :
+
+00:02:05.766 --> 00:02:09.170
+ses commandes, elles, ont été exécutées sous Windows.
+
+00:02:09.770 --> 00:02:13.840
+On dit d'abord quand le lancer : à chaque envoi sur la branche principale,
+
+00:02:13.840 --> 00:02:15.795
+et à chaque demande de fusion.
+
+00:02:16.395 --> 00:02:18.899
+On limite les droits au strict minimum.
+
+00:02:18.899 --> 00:02:22.029
+Ce travail a besoin de lire le code, rien d'autre.
+
+00:02:22.629 --> 00:02:26.940
+On choisit une machine Linux, et une durée maximale de vingt minutes.
+
+00:02:26.940 --> 00:02:30.608
+Sans limite, un test bloqué pourrait tourner pendant des heures.
+
+00:02:31.208 --> 00:02:34.120
+Puis on récupère le code, on installe Node vingt-quatre,
+
+00:02:34.120 --> 00:02:36.220
+et on installe les paquets.
+
+00:02:37.220 --> 00:02:39.760
+La suite : on installe le programme s'il manque,
+
+00:02:39.760 --> 00:02:41.436
+on vérifie, et on lance.
+
+00:02:42.036 --> 00:02:44.180
+Regarde bien cette condition.
+
+00:02:44.180 --> 00:02:48.440
+Sans elle, l'étape de publication serait sautée dès qu'un test échoue.
+
+00:02:48.440 --> 00:02:51.300
+Or c'est justement là que tu as besoin des captures.
+
+00:02:51.300 --> 00:02:53.560
+Elle veut dire : publie dans tous les cas,
+
+00:02:53.560 --> 00:02:55.787
+sauf si quelqu'un a annulé le travail.
+
+00:02:56.387 --> 00:03:00.940
+On garde le rapport, les captures et les vidéos pendant quatorze jours.
+
+00:03:00.940 --> 00:03:03.560
+Dans GitHub, on appelle cela un artefact :
+
+00:03:03.560 --> 00:03:06.000
+un fichier conservé après l'exécution.
+
+00:03:06.000 --> 00:03:09.903
+Au-delà, on supprime. Les vidéos prennent vite beaucoup de place.
+
+00:03:10.903 --> 00:03:14.960
+La même chose avec GitLab, très présent dans les entreprises.
+
+00:03:14.960 --> 00:03:19.003
+C'est un modèle à adapter, il n'a pas été exécuté pour ce cours.
+
+00:03:19.603 --> 00:03:23.640
+On part d'une image toute prête, qui contient déjà les navigateurs.
+
+00:03:23.640 --> 00:03:26.951
+Une image, c'est une petite machine préparée d'avance.
+
+00:03:27.551 --> 00:03:29.880
+Les commandes, tu les connais déjà toutes.
+
+00:03:29.880 --> 00:03:32.220
+C'est le grand avantage : l'outil change,
+
+00:03:32.220 --> 00:03:33.540
+tes commandes restent.
+
+00:03:34.140 --> 00:03:37.926
+« When always » joue le même rôle que la condition précédente :
+
+00:03:37.926 --> 00:03:39.583
+publier même en cas d'échec.
+
+00:03:40.183 --> 00:03:45.980
+Et GitLab lit le format JUnit, pour afficher les tests en échec directement dans la demande
+
+00:03:45.980 --> 00:03:49.995
+de fusion. Avec Jenkins, le principe est identique.
+
+00:03:50.995 --> 00:03:54.520
+Parlons de ce fameux code de sortie, avec un essai réel,
+
+00:03:54.520 --> 00:03:57.040
+sur deux fichiers volontairement faux.
+
+00:03:57.040 --> 00:03:58.857
+Le détail des échecs est coupé.
+
+00:03:59.457 --> 00:04:03.020
+Par défaut, Cypress renvoie le nombre de tests en échec.
+
+00:04:03.020 --> 00:04:05.189
+Deux échecs, donc le code deux.
+
+00:04:05.789 --> 00:04:10.660
+Avec l'option « posix exit codes », un échec de test donne toujours le code un.
+
+00:04:10.660 --> 00:04:14.680
+Les autres nombres signalent alors un problème de Cypress lui-même.
+
+00:04:14.680 --> 00:04:17.400
+C'est plus facile à interpréter dans un script.
+
+00:04:17.400 --> 00:04:19.660
+Dans les deux cas, retiens l'essentiel :
+
+00:04:19.660 --> 00:04:22.124
+zéro, c'est vert, et tout le reste bloque.
+
+00:04:23.124 --> 00:04:26.400
+Un résultat dans un terminal, c'est bien pour toi.
+
+00:04:26.400 --> 00:04:29.200
+Pour le reste de l'équipe, il faut un rapport.
+
+00:04:29.200 --> 00:04:30.890
+Voici celui de notre boutique.
+
+00:04:31.490 --> 00:04:34.320
+En haut à droite, l'essentiel en une seconde :
+
+00:04:34.320 --> 00:04:36.708
+la durée, vingt fichiers, trente-six tests,
+
+00:04:36.708 --> 00:04:39.520
+trente-six réussites, zéro échec.
+
+00:04:39.520 --> 00:04:42.940
+La solution fournie contient maintenant quelques fichiers de plus,
+
+00:04:42.940 --> 00:04:44.564
+donc tes nombres seront plus grands.
+
+00:04:45.164 --> 00:04:49.440
+En dessous, un bloc par fichier, avec un titre pour chaque test.
+
+00:04:49.440 --> 00:04:53.040
+C'est ici que tes titres bien écrits prennent toute leur valeur.
+
+00:04:53.040 --> 00:04:56.600
+Un responsable produit peut lire « refusée avec un mauvais mot de passe »,
+
+00:04:56.600 --> 00:05:00.292
+et comprendre ce qui est protégé, sans lire une ligne de code.
+
+00:05:01.292 --> 00:05:04.660
+Et voici un échec. En rouge, le message complet,
+
+00:05:04.660 --> 00:05:07.398
+avec la valeur attendue et la valeur reçue.
+
+00:05:07.998 --> 00:05:11.270
+Juste après, l'écart entre les deux, puis le code du test.
+
+00:05:11.870 --> 00:05:14.840
+Et la capture d'écran, directement dans la page.
+
+00:05:14.840 --> 00:05:18.540
+Tout est au même endroit. Le rapport tient dans un seul fichier :
+
+00:05:18.540 --> 00:05:22.120
+tu peux l'envoyer à un développeur, et il a tout pour commencer.
+
+00:05:22.120 --> 00:05:24.180
+Un bon rapport répond à trois questions :
+
+00:05:24.180 --> 00:05:25.940
+quoi, où, et à quoi ça ressemblait.
+
+00:05:25.940 --> 00:05:28.970
+Vérifie seulement qu'aucune donnée réelle n'y apparaît.
+
+00:05:29.970 --> 00:05:32.540
+Les humains lisent du HTML.
+
+00:05:32.540 --> 00:05:35.540
+Les serveurs préfèrent un format appelé JUnit.
+
+00:05:36.140 --> 00:05:38.520
+Trois options suffisent pour le produire.
+
+00:05:38.520 --> 00:05:40.860
+À l'écran, tu ne verras plus les coches :
+
+00:05:40.860 --> 00:05:42.003
+tout part dans le fichier.
+
+00:05:42.603 --> 00:05:46.080
+Le contenu est simple. Quatre tests, zéro échec,
+
+00:05:46.080 --> 00:05:48.440
+puis une ligne par test, avec sa durée.
+
+00:05:48.440 --> 00:05:51.810
+Jenkins, GitLab et Azure savent tous lire ce format.
+
+00:05:52.410 --> 00:05:56.160
+Un piège classique : si tu lances plusieurs fichiers de test,
+
+00:05:56.160 --> 00:05:58.440
+chacun écrase le rapport du précédent.
+
+00:05:58.440 --> 00:06:00.520
+Ajoute le mot « hash », entre crochets,
+
+00:06:00.520 --> 00:06:05.265
+dans le nom du fichier. Cypress créera alors un rapport par fichier de test.
+
+00:06:06.265 --> 00:06:09.440
+Ta suite grandit, et elle dure maintenant vingt minutes.
+
+00:06:09.440 --> 00:06:13.304
+Personne n'aime attendre. Depuis la version seize point sept,
+
+00:06:13.304 --> 00:06:16.499
+Cypress sait partager le travail, sans service payant.
+
+00:06:17.099 --> 00:06:19.860
+« Workers » lance plusieurs fichiers en même temps,
+
+00:06:19.860 --> 00:06:23.860
+sur une seule machine. Chaque ouvrier a son propre navigateur.
+
+00:06:23.860 --> 00:06:27.701
+Commence petit : une machine saturée invente de faux échecs.
+
+00:06:28.301 --> 00:06:30.691
+« Shard » coupe la suite en parts fixes.
+
+00:06:30.691 --> 00:06:33.360
+Quatre machines prennent chacune un quart.
+
+00:06:33.360 --> 00:06:36.100
+C'est idéal sur un serveur d'intégration.
+
+00:06:36.100 --> 00:06:38.960
+Dans les deux cas, on partage des fichiers entiers.
+
+00:06:38.960 --> 00:06:42.176
+Un fichier de quinze minutes durera toujours quinze minutes.
+
+00:06:43.176 --> 00:06:46.062
+Voici ce que cela donne avec quatre machines.
+
+00:06:46.062 --> 00:06:50.014
+Elles démarrent ensemble, et chacune reçoit son numéro de part.
+
+00:06:50.614 --> 00:06:52.920
+À la fin, on réunit les rapports.
+
+00:06:52.920 --> 00:06:56.080
+Le temps total, c'est celui de la machine la plus lente,
+
+00:06:56.080 --> 00:06:57.980
+plus cette dernière étape.
+
+00:06:57.980 --> 00:07:02.480
+Ajouter une cinquième machine ne sert à rien si un seul fichier trop long retient tout
+
+00:07:02.480 --> 00:07:04.210
+le monde. Découpe-le d'abord.
+
+00:07:05.210 --> 00:07:07.459
+Voici le premier quart de notre suite.
+
+00:07:07.459 --> 00:07:08.843
+Cinq fichiers sur vingt.
+
+00:07:09.443 --> 00:07:12.760
+Cypress a pris le premier fichier, puis le cinquième,
+
+00:07:12.760 --> 00:07:14.640
+puis le neuvième, et ainsi de suite.
+
+00:07:14.640 --> 00:07:16.362
+Il ne regarde pas leur durée.
+
+00:07:16.362 --> 00:07:19.080
+Si ta part contient tous les fichiers lents,
+
+00:07:19.080 --> 00:07:20.960
+cette machine finira en dernier.
+
+00:07:20.960 --> 00:07:23.820
+D'où notre règle du module neuf : des fichiers courts,
+
+00:07:23.820 --> 00:07:24.939
+de taille proche.
+
+00:07:25.539 --> 00:07:28.220
+Et une condition pour que tout cela marche :
+
+00:07:28.220 --> 00:07:32.044
+aucun test ne dépend d'un autre, et aucun ne partage ses données.
+
+00:07:33.044 --> 00:07:35.040
+Faut-il tout lancer à chaque fois ?
+
+00:07:35.040 --> 00:07:37.760
+Non. Il faut répondre vite au développeur,
+
+00:07:37.760 --> 00:07:39.441
+et complètement avant la livraison.
+
+00:07:40.041 --> 00:07:42.980
+À chaque demande de fusion, un petit groupe rapide.
+
+00:07:42.980 --> 00:07:47.550
+Vise moins de dix minutes : au-delà, on passe à autre chose et on oublie.
+
+00:07:48.150 --> 00:07:52.280
+Après la fusion, la suite complète, sur le navigateur principal.
+
+00:07:52.880 --> 00:07:55.040
+La nuit, les autres navigateurs.
+
+00:07:55.040 --> 00:07:57.100
+Quelqu'un lit le résultat chaque matin,
+
+00:07:57.100 --> 00:07:58.807
+c'est un vrai rôle dans l'équipe.
+
+00:07:59.407 --> 00:08:04.420
+Et avant une livraison, tout, sur la version exacte qui partira en production.
+
+00:08:04.420 --> 00:08:06.653
+Pas sur une version presque identique.
+
+00:08:07.653 --> 00:08:09.580
+Question. La CI est rouge.
+
+00:08:09.580 --> 00:08:11.720
+Tu cherches les captures, et il n'y a rien.
+
+00:08:11.720 --> 00:08:15.920
+Pourquoi ? A, Cypress ne prend jamais de capture sur un serveur.
+
+00:08:15.920 --> 00:08:19.160
+B, l'étape de publication est sautée après un échec.
+
+00:08:19.160 --> 00:08:20.581
+C, il faut plus d'ouvriers.
+
+00:08:21.181 --> 00:08:25.061
+Repense à la condition placée devant l'étape de publication.
+
+00:08:31.661 --> 00:08:34.760
+Réponse B. Par défaut, quand une étape échoue,
+
+00:08:34.760 --> 00:08:36.760
+les suivantes ne sont pas exécutées.
+
+00:08:36.760 --> 00:08:38.760
+Il faut dire clairement : publie quand même.
+
+00:08:38.760 --> 00:08:41.820
+La A est fausse, Cypress photographie chaque échec,
+
+00:08:41.820 --> 00:08:45.280
+partout. Et la C n'a aucun rapport : plus d'ouvriers,
+
+00:08:45.280 --> 00:08:47.320
+c'est plus de vitesse, pas plus de preuves.
+
+00:08:48.320 --> 00:08:52.560
+Voici ton projet final. C'est lui que tu montreras en entretien.
+
+00:08:52.560 --> 00:08:55.604
+Choisis un petit site, le tien, ou notre boutique.
+
+00:08:55.604 --> 00:08:58.680
+Écris cinq tests, un par grand sujet du cours.
+
+00:08:58.680 --> 00:09:00.816
+Range ton code comme au module neuf.
+
+00:09:01.416 --> 00:09:05.340
+Puis casse chaque test, exprès, pour vérifier qu'il sait devenir rouge.
+
+00:09:05.340 --> 00:09:08.380
+Et enfin, fais tourner le tout sur un serveur,
+
+00:09:08.380 --> 00:09:09.496
+avec un rapport.
+
+00:09:10.096 --> 00:09:13.940
+Mets la vidéo en pause, et prends plusieurs jours s'il le faut.
+
+00:09:13.940 --> 00:09:16.539
+Les travaux pratiques du dépôt te guident pas à pas.
+
+00:09:21.539 --> 00:09:24.636
+Avant de se quitter, voici tout le cours en cinq idées.
+
+00:09:25.236 --> 00:09:27.640
+Un, ton test vit dans le navigateur.
+
+00:09:27.640 --> 00:09:30.525
+Ce qui touche aux fichiers ou aux secrets passe par Node.
+
+00:09:31.125 --> 00:09:33.298
+Deux, tes commandes remplissent une file.
+
+00:09:33.298 --> 00:09:35.936
+« Should » attend, « then » regarde une seule fois.
+
+00:09:36.536 --> 00:09:39.040
+Trois, tu contrôles le réseau et les données.
+
+00:09:39.040 --> 00:09:41.541
+Tu peux donc tester la panne avant qu'elle n'arrive.
+
+00:09:42.141 --> 00:09:46.107
+Quatre, tu ranges ton code, pour qu'un changement ne coûte qu'une correction.
+
+00:09:46.707 --> 00:09:49.000
+Et cinq, tu cherches la cause d'un échec,
+
+00:09:49.000 --> 00:09:53.140
+au lieu de relancer. Merci d'avoir suivi ce cours jusqu'au bout.
+
+00:09:53.140 --> 00:09:55.920
+Maintenant, ouvre ton éditeur, écris un test,
+
+00:09:55.920 --> 00:09:59.850
+et regarde-le échouer. C'est comme ça qu'on devient bon. À bientôt.

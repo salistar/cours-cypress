@@ -1,0 +1,517 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.460
+Ici Idriss Kriouile, Tech Lead Automation et QA.
+
+00:00:04.460 --> 00:00:08.400
+Un test fragile commence presque toujours par un mauvais sélecteur.
+
+00:00:08.400 --> 00:00:12.420
+Dans ce module, tu vas apprendre à désigner un élément de façon claire,
+
+00:00:12.420 --> 00:00:13.799
+et surtout durable.
+
+00:00:14.799 --> 00:00:17.560
+Un sélecteur, c'est une adresse dans la page.
+
+00:00:17.560 --> 00:00:19.860
+Quand tu dis « le bouton bleu en bas à droite »,
+
+00:00:19.860 --> 00:00:23.620
+ton collègue comprend. Mais si demain le bouton devient vert et monte en haut,
+
+00:00:23.620 --> 00:00:27.000
+ta phrase devient fausse. Un bon sélecteur ne dépend ni de la couleur,
+
+00:00:27.000 --> 00:00:30.360
+ni de la position. Il dépend de ce que l'élément est,
+
+00:00:30.360 --> 00:00:32.789
+ou d'une marque posée exprès pour le test.
+
+00:00:33.789 --> 00:00:37.180
+Pour choisir, il faut regarder le code de la page.
+
+00:00:37.180 --> 00:00:39.360
+Voici celui d'un produit de notre boutique,
+
+00:00:39.360 --> 00:00:43.804
+en HTML, le langage qui décrit le contenu d'une page web.
+
+00:00:44.404 --> 00:00:46.960
+La carte entière est un article.
+
+00:00:46.960 --> 00:00:49.480
+Elle porte une classe, utilisée pour le style,
+
+00:00:49.480 --> 00:00:53.768
+et un attribut « data testid », posé uniquement pour les tests.
+
+00:00:54.368 --> 00:00:58.472
+À l'intérieur, un titre et un prix, sans aucune marque particulière.
+
+00:00:59.072 --> 00:01:04.040
+Et un bouton. Il affiche « Ajouter », mais son nom accessible est « Ajouter Clavier ».
+
+00:01:04.040 --> 00:01:07.660
+C'est ce nom qu'un lecteur d'écran annonce à une personne aveugle.
+
+00:01:07.660 --> 00:01:10.200
+Pour le voir, fais un clic droit sur l'élément,
+
+00:01:10.200 --> 00:01:11.418
+puis « Inspecter ».
+
+00:01:12.418 --> 00:01:15.920
+Cypress propose cinq façons principales de chercher.
+
+00:01:15.920 --> 00:01:17.644
+Elles ne servent pas dans les mêmes cas.
+
+00:01:18.244 --> 00:01:20.600
+La première cherche par rôle et par nom.
+
+00:01:20.600 --> 00:01:23.460
+Le rôle dit ce qu'est l'élément : un bouton,
+
+00:01:23.460 --> 00:01:27.847
+un lien, un titre. Cette commande existe depuis la version seize point deux.
+
+00:01:28.447 --> 00:01:31.340
+Les deux suivantes cherchent une étiquette de champ,
+
+00:01:31.340 --> 00:01:35.020
+ou un texte affiché. Elles sont arrivées en seize point sept.
+
+00:01:35.020 --> 00:01:37.456
+Attention, elles demandent le texte entier.
+
+00:01:38.056 --> 00:01:41.540
+La commande « contains » accepte une partie du texte.
+
+00:01:41.540 --> 00:01:44.433
+Elle est pratique, et elle existe depuis très longtemps.
+
+00:01:45.033 --> 00:01:47.660
+Enfin, « get » utilise un sélecteur CSS,
+
+00:01:47.660 --> 00:01:50.520
+la même syntaxe que les feuilles de style.
+
+00:01:50.520 --> 00:01:54.596
+Dans un projet plus ancien, tu verras surtout « get » et « contains ».
+
+00:01:55.596 --> 00:01:57.707
+Voyons ce qui casse, et ce qui tient.
+
+00:01:58.307 --> 00:02:00.340
+À gauche, les mauvaises idées.
+
+00:02:00.340 --> 00:02:03.820
+Une classe de style change dès que le graphiste change la couleur.
+
+00:02:03.820 --> 00:02:06.600
+Le mot « button » tout seul en trouve plusieurs.
+
+00:02:06.600 --> 00:02:09.840
+Et un long chemin dans la page casse au moindre déplacement.
+
+00:02:09.840 --> 00:02:12.800
+Ces tests deviennent rouges alors que l'application marche.
+
+00:02:12.800 --> 00:02:15.136
+On appelle cela un faux positif.
+
+00:02:15.736 --> 00:02:17.620
+À droite, les bonnes idées.
+
+00:02:17.620 --> 00:02:20.840
+Le rôle et le nom décrivent ce que voit l'utilisateur.
+
+00:02:20.840 --> 00:02:24.480
+L'étiquette prouve en plus que le champ est bien relié à son texte.
+
+00:02:24.480 --> 00:02:28.420
+L'attribut de test, lui, ne bouge que si quelqu'un le décide.
+
+00:02:28.420 --> 00:02:32.474
+La documentation officielle conseille ce type d'attribut comme choix sûr.
+
+00:02:33.474 --> 00:02:35.840
+Comment décider en dix secondes ?
+
+00:02:35.840 --> 00:02:38.420
+Pose-toi une seule question : si le texte change,
+
+00:02:38.420 --> 00:02:40.067
+est-ce que mon test doit échouer ?
+
+00:02:40.667 --> 00:02:43.520
+Si oui, le texte fait partie du contrat.
+
+00:02:43.520 --> 00:02:47.520
+Par exemple, un bouton de commande dont le libellé est imposé.
+
+00:02:47.520 --> 00:02:50.982
+Prends le rôle et le nom, ou le texte s'il n'y a pas de rôle.
+
+00:02:51.582 --> 00:02:54.120
+Si non, le texte est un détail.
+
+00:02:54.120 --> 00:02:59.200
+Une équipe qui traduit son site en cinq langues ne veut pas cinq versions du même test.
+
+00:02:59.200 --> 00:03:02.080
+Demande alors un attribut de test au développeur.
+
+00:03:02.080 --> 00:03:05.427
+C'est une ligne de code, et une conversation de deux minutes.
+
+00:03:06.027 --> 00:03:09.720
+Et si tu ne peux rien ajouter, cherche un attribut qui ne bouge pas,
+
+00:03:09.720 --> 00:03:11.656
+comme le nom ou le type d'un champ.
+
+00:03:12.656 --> 00:03:16.280
+Un cas très fréquent : la page contient quatre cartes identiques,
+
+00:03:16.280 --> 00:03:18.185
+et tu veux vérifier la bonne.
+
+00:03:18.785 --> 00:03:22.100
+D'abord, on trouve la carte qui contient le mot « Souris ».
+
+00:03:22.100 --> 00:03:26.077
+Puis « within » limite toutes les recherches suivantes à cette carte.
+
+00:03:26.077 --> 00:03:28.041
+Within veut dire « à l'intérieur ».
+
+00:03:28.641 --> 00:03:31.760
+Maintenant, chercher « button » n'est plus dangereux.
+
+00:03:31.760 --> 00:03:33.620
+Il n'y en a qu'un seul dans la carte.
+
+00:03:33.620 --> 00:03:37.218
+On vérifie le prix, et on vérifie que le bouton est actif.
+
+00:03:37.818 --> 00:03:42.220
+L'erreur classique serait de prendre le deuxième élément de la liste.
+
+00:03:42.220 --> 00:03:45.420
+Ça marche aujourd'hui, puis quelqu'un trie les produits par prix,
+
+00:03:45.420 --> 00:03:48.492
+et ton test contrôle le casque sans le savoir.
+
+00:03:49.492 --> 00:03:53.689
+Prenons un exemple avec les champs, car il cache un bénéfice inattendu.
+
+00:03:54.289 --> 00:03:56.780
+En haut, l'étiquette et le champ sont reliés :
+
+00:03:56.780 --> 00:03:59.580
+la valeur « for » reprend l'identifiant du champ.
+
+00:03:59.580 --> 00:04:03.563
+La recherche par étiquette, avec le texte « E-mail », fonctionne.
+
+00:04:04.163 --> 00:04:07.200
+En bas, le mot « Ville » est juste posé à côté.
+
+00:04:07.200 --> 00:04:10.260
+À l'œil, c'est pareil. Mais Cypress ne trouvera rien,
+
+00:04:10.260 --> 00:04:12.440
+et un lecteur d'écran non plus.
+
+00:04:12.440 --> 00:04:15.596
+Ton test vient de découvrir un défaut d'accessibilité.
+
+00:04:16.196 --> 00:04:18.800
+Que faire ? Ne contourne pas en silence.
+
+00:04:18.800 --> 00:04:22.940
+Signale-le au développeur : la correction tient en un mot dans le code.
+
+00:04:22.940 --> 00:04:25.460
+En attendant, utilise l'attribut « name »,
+
+00:04:25.460 --> 00:04:27.980
+avec un commentaire qui explique pourquoi.
+
+00:04:27.980 --> 00:04:32.863
+Bien choisir ses sélecteurs, c'est aussi une façon de contrôler la qualité de la page.
+
+00:04:33.863 --> 00:04:36.200
+Écrire à chaque fois l'attribut complet,
+
+00:04:36.200 --> 00:04:38.980
+c'est long. On crée donc une petite requête à nous,
+
+00:04:38.980 --> 00:04:40.529
+qu'on appelle « testid ».
+
+00:04:41.129 --> 00:04:45.040
+On utilise « add query ». Le mot « query » veut dire requête :
+
+00:04:45.040 --> 00:04:48.400
+une lecture de la page que Cypress peut répéter sans danger.
+
+00:04:48.400 --> 00:04:51.625
+C'est important, et on verra pourquoi au module suivant.
+
+00:04:52.225 --> 00:04:54.740
+La première ligne prépare la recherche.
+
+00:04:54.740 --> 00:04:57.330
+La fonction renvoyée est appelée à chaque essai.
+
+00:04:57.930 --> 00:05:00.600
+Dans les tests, on écrit simplement le nom.
+
+00:05:00.600 --> 00:05:04.060
+C'est plus court, et si l'équipe change d'attribut un jour,
+
+00:05:04.060 --> 00:05:05.803
+une seule ligne sera à modifier.
+
+00:05:06.803 --> 00:05:09.515
+Revenons au journal, avec un regard neuf.
+
+00:05:10.115 --> 00:05:12.660
+À la ligne deux, notre requête « testid ».
+
+00:05:12.660 --> 00:05:15.940
+À droite, dans un petit carré, le chiffre quatre.
+
+00:05:15.940 --> 00:05:17.586
+C'est le nombre d'éléments trouvés.
+
+00:05:17.586 --> 00:05:19.497
+Prends l'habitude de le regarder.
+
+00:05:20.097 --> 00:05:23.880
+Plus bas, la même recherche, après avoir tapé dans le champ.
+
+00:05:23.880 --> 00:05:27.200
+Il n'y a plus de chiffre, car un seul élément correspond.
+
+00:05:27.200 --> 00:05:29.820
+Si tu attends un bouton et que tu lis douze,
+
+00:05:29.820 --> 00:05:33.661
+ton sélecteur est trop large, même si le test est encore vert.
+
+00:05:34.661 --> 00:05:39.500
+Provoquons un échec. Le test demande le bouton « Ajouter le clavier ».
+
+00:05:39.500 --> 00:05:42.557
+Voici la réponse réelle, coupée pour tenir à l'écran.
+
+00:05:43.157 --> 00:05:46.040
+Cypress a réessayé pendant quatre secondes,
+
+00:05:46.040 --> 00:05:50.000
+puis il a abandonné. Il rappelle exactement ce qu'il cherchait :
+
+00:05:50.000 --> 00:05:51.361
+un bouton, avec ce nom.
+
+00:05:51.961 --> 00:05:56.320
+Et voici le plus utile. Il liste les rôles et les noms présents dans la page.
+
+00:05:56.320 --> 00:05:59.380
+À la ligne « button », on lit « Ajouter Clavier »,
+
+00:05:59.380 --> 00:06:01.576
+sans l'article. Voilà le bon nom.
+
+00:06:02.176 --> 00:06:06.600
+Beaucoup de débutants augmentent le délai d'attente à dix ou vingt secondes.
+
+00:06:06.600 --> 00:06:10.040
+Ça ne servirait à rien. Le bouton est là depuis le début,
+
+00:06:10.040 --> 00:06:11.260
+sous un autre nom.
+
+00:06:12.260 --> 00:06:15.500
+Deuxième panne, à l'opposé : on trouve trop.
+
+00:06:15.500 --> 00:06:17.600
+Le test demandait de cliquer sur « button »,
+
+00:06:17.600 --> 00:06:19.281
+sans autre précision.
+
+00:06:19.881 --> 00:06:23.200
+Cypress refuse. Un clic s'adresse à un seul élément,
+
+00:06:23.200 --> 00:06:25.940
+et il en a trouvé quatre. C'est une protection :
+
+00:06:25.940 --> 00:06:28.709
+sinon, quel produit aurait été ajouté ?
+
+00:06:29.309 --> 00:06:31.920
+Le message propose l'option « multiple ».
+
+00:06:31.920 --> 00:06:33.820
+Ne la prends pas par réflexe.
+
+00:06:33.820 --> 00:06:35.860
+Elle cliquerait sur les quatre boutons.
+
+00:06:35.860 --> 00:06:39.360
+De même, prendre le premier élément cache le problème.
+
+00:06:39.360 --> 00:06:42.020
+La bonne réponse, c'est un sélecteur plus précis,
+
+00:06:42.020 --> 00:06:43.563
+avec le nom du produit.
+
+00:06:44.563 --> 00:06:48.385
+Quelques pièges avec les textes, parce qu'ils font perdre beaucoup de temps.
+
+00:06:48.985 --> 00:06:51.480
+Dans notre menu, le lien s'appelle « Panier »,
+
+00:06:51.480 --> 00:06:53.420
+suivi du nombre d'articles.
+
+00:06:53.420 --> 00:06:57.152
+Si tu demandes exactement « Panier », Cypress ne trouve rien.
+
+00:06:57.752 --> 00:07:00.780
+La solution est une expression régulière.
+
+00:07:00.780 --> 00:07:03.540
+C'est un motif écrit entre deux barres obliques.
+
+00:07:03.540 --> 00:07:06.538
+Ici, il accepte tout nom qui contient le mot « Panier ».
+
+00:07:07.138 --> 00:07:09.278
+Même idée pour les vérifications.
+
+00:07:09.278 --> 00:07:11.680
+« Have text » compare le texte entier.
+
+00:07:11.680 --> 00:07:14.125
+Une espace en trop, et c'est un échec.
+
+00:07:14.725 --> 00:07:18.700
+Si seule une partie t'intéresse, utilise « contain text ».
+
+00:07:18.700 --> 00:07:22.080
+Mais reste précis : chercher le chiffre un dans une page,
+
+00:07:22.080 --> 00:07:23.697
+c'est presque toujours le trouver.
+
+00:07:24.697 --> 00:07:28.120
+Question. Ton équipe va bientôt traduire le site en anglais.
+
+00:07:28.120 --> 00:07:30.700
+Tu veux vérifier le montant total du panier.
+
+00:07:30.700 --> 00:07:32.480
+Quel sélecteur choisis-tu ?
+
+00:07:32.480 --> 00:07:35.440
+A, le texte « Total ». B, la classe « montant gras ».
+
+00:07:35.440 --> 00:07:38.030
+C, l'attribut de test nommé « total ».
+
+00:07:38.630 --> 00:07:41.720
+Pose-toi la question magique : si le texte change,
+
+00:07:41.720 --> 00:07:43.245
+le test doit-il échouer ?
+
+00:07:49.845 --> 00:07:52.660
+Réponse C. Le montant est l'objet du test,
+
+00:07:52.660 --> 00:07:55.960
+pas le mot « Total ». L'attribut survit à la traduction.
+
+00:07:55.960 --> 00:07:58.500
+La réponse A casserait dès la version anglaise.
+
+00:07:58.500 --> 00:08:02.780
+La réponse B dépend du style : le jour où le montant n'est plus en gras,
+
+00:08:02.780 --> 00:08:06.720
+la classe disparaît, et ton test tombe pour une question de décoration.
+
+00:08:07.720 --> 00:08:11.840
+À toi. Écris un test qui clique sur les trois liens du menu et vérifie,
+
+00:08:11.840 --> 00:08:14.040
+à chaque fois, le titre de l'onglet.
+
+00:08:14.040 --> 00:08:15.860
+Le rôle d'un lien s'écrit « link ».
+
+00:08:15.860 --> 00:08:17.835
+Et n'oublie pas le piège du panier.
+
+00:08:18.435 --> 00:08:21.980
+Mets la vidéo en pause, écris ton test et lance-le.
+
+00:08:21.980 --> 00:08:23.837
+La correction arrive juste après.
+
+00:08:28.837 --> 00:08:31.580
+Voici la correction. Premier lien, on clique,
+
+00:08:31.580 --> 00:08:34.320
+puis on vérifie le titre de l'onglet.
+
+00:08:34.320 --> 00:08:36.880
+Vérifier après chaque clic est important :
+
+00:08:36.880 --> 00:08:39.165
+c'est la preuve que la page a vraiment changé.
+
+00:08:39.765 --> 00:08:43.380
+Pour le panier, on utilise l'expression entre barres obliques.
+
+00:08:43.380 --> 00:08:46.298
+Avec le nom exact « Panier », ce test échouerait.
+
+00:08:46.898 --> 00:08:48.960
+Et on revient à la connexion.
+
+00:08:48.960 --> 00:08:53.000
+Ce corrigé a été exécuté : il passe en moins d'une demi-seconde.
+
+00:08:54.000 --> 00:08:56.727
+Pour finir, voici l'ordre à garder en tête.
+
+00:08:56.727 --> 00:09:00.100
+Rôle et nom d'abord, puis étiquette ou texte,
+
+00:09:00.100 --> 00:09:03.916
+puis attribut de test. Ces trois-là couvrent presque tous tes besoins.
+
+00:09:04.516 --> 00:09:07.140
+La classe de style reste le dernier recours.
+
+00:09:07.140 --> 00:09:11.900
+Et souviens-toi : regarde toujours combien d'éléments ton sélecteur trouve.
+
+00:09:11.900 --> 00:09:15.100
+Au prochain module, on entre dans le cœur de Cypress :
+
+00:09:15.100 --> 00:09:17.080
+la file de commandes et les réessais.
+
+00:09:17.080 --> 00:09:18.700
+C'est là que tout devient clair.

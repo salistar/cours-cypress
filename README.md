@@ -10,6 +10,7 @@ Un cours complet en français simple, pour apprendre Cypress par la pratique. Il
 - **Suivre le cours en ligne** : https://salistar.com/formation/cypress
 - **Support écrit** : [PDF, 21 pages](support/cours-cypress.pdf)
 - **Travaux pratiques et corrigés** : [archive ZIP](support/tp-cypress.zip) ou dossier [tp](tp)
+- **Vidéos** : 12 modules, 1 h 57 au total, dans la [publication « videos »](../../releases/tag/videos), sous-titres dans [sous-titres](sous-titres)
 
 ## Ce que tu sauras faire
 

@@ -57,9 +57,9 @@ Exemple : #email désigne l'élément dont l'identifiant est « email ».
 
 === schema | Comment choisir ?
 ```mermaid
-flowchart TD
-  A{"Le texte compte-t-il pour ce test ?"} -->|oui| B{"L'élément a-t-il un rôle ?"}
-  A -->|non| C{"Peut-on ajouter un attribut ?"}
+flowchart LR
+  A["Le texte compte-t-il<br/>pour ce test ?"] -->|oui| B["L'élément<br/>a-t-il un rôle ?"]
+  A -->|non| C["Peut-on<br/>ajouter un attribut ?"]
   B -->|oui| D["getByRole et name"]
   B -->|non| E["getByText ou contains"]
   C -->|oui| F["data-testid"]

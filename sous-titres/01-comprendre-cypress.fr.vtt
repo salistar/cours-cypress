@@ -1,0 +1,583 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:03.660
+Bienvenue dans ce cours complet sur Cypress.
+
+00:00:03.660 --> 00:00:08.620
+Pendant douze modules, on va partir de zéro et construire ensemble une vraie suite de
+
+00:00:08.620 --> 00:00:11.872
+tests automatiques, lisible, rapide et stable.
+
+00:00:12.872 --> 00:00:16.380
+Je suis Idriss Kriouile, ingénieur QA senior,
+
+00:00:16.380 --> 00:00:20.740
+spécialisé en automatisation des tests et en qualité dans la CI/CD.
+
+00:00:20.740 --> 00:00:24.351
+Je suis aujourd'hui Tech Lead Automation et QA chez ALTEN.
+
+00:00:24.951 --> 00:00:27.680
+J'ai plus de huit ans d'expérience, dans la banque,
+
+00:00:27.680 --> 00:00:31.260
+la monétique, l'ERP industriel et le retail.
+
+00:00:31.260 --> 00:00:34.120
+Cypress fait partie de mon parcours : chez Sylob,
+
+00:00:34.120 --> 00:00:38.880
+éditeur d'ERP, j'ai automatisé des tests avec Cypress et Robot Framework,
+
+00:00:38.880 --> 00:00:41.680
+avec une couverture de quatre-vingt-cinq pour cent.
+
+00:00:42.680 --> 00:00:45.120
+Avant de commencer, voici le contrat.
+
+00:00:45.120 --> 00:00:47.287
+À la fin, tu sauras faire cinq choses.
+
+00:00:47.887 --> 00:00:52.660
+D'abord, installer l'outil et écrire des tests que n'importe quel collègue peut lire
+
+00:00:52.660 --> 00:00:53.662
+comme une phrase.
+
+00:00:54.262 --> 00:00:57.980
+Ensuite, comprendre comment Cypress exécute tes lignes.
+
+00:00:57.980 --> 00:01:00.440
+C'est le point qui bloque presque tous les débutants,
+
+00:01:00.440 --> 00:01:02.600
+et on y passera un module entier.
+
+00:01:03.200 --> 00:01:06.081
+Tu sauras aussi fabriquer une panne du serveur,
+
+00:01:06.081 --> 00:01:10.163
+préparer des données, et éviter de te reconnecter avant chaque test.
+
+00:01:10.763 --> 00:01:13.120
+Tu sauras ranger ton code : commandes,
+
+00:01:13.120 --> 00:01:15.580
+objets de page, données, chacun à sa place.
+
+00:01:16.180 --> 00:01:18.800
+Enfin, tu sauras lire un échec sans paniquer,
+
+00:01:18.800 --> 00:01:23.657
+et faire tourner tes tests tout seuls sur un serveur d'intégration continue.
+
+00:01:23.657 --> 00:01:27.730
+La CI, c'est ce serveur qui lance les tests à chaque envoi de code.
+
+00:01:28.730 --> 00:01:30.780
+Commençons par la définition.
+
+00:01:30.780 --> 00:01:34.320
+Cypress est un outil de test pour les applications web.
+
+00:01:34.320 --> 00:01:36.700
+Il ouvre ton site dans un vrai navigateur,
+
+00:01:36.700 --> 00:01:39.380
+comme Chrome, Edge ou Firefox.
+
+00:01:39.380 --> 00:01:43.229
+Il remplit les champs, il clique, puis il vérifie ce qui s'affiche.
+
+00:01:43.829 --> 00:01:46.640
+Un exemple. Tu ouvres la page des produits,
+
+00:01:46.640 --> 00:01:51.040
+tu ajoutes un clavier, et tu vérifies que le compteur du panier passe à un.
+
+00:01:51.040 --> 00:01:53.420
+Un humain met trente secondes à le faire.
+
+00:01:53.420 --> 00:01:55.500
+Cypress le fait en moins d'une seconde,
+
+00:01:55.500 --> 00:01:58.219
+et il peut le refaire à chaque changement du code.
+
+00:01:59.219 --> 00:02:02.300
+Voici l'idée la plus importante de ce module.
+
+00:02:02.300 --> 00:02:07.604
+Avec Cypress, il y a deux côtés, et il faut toujours savoir de quel côté on se trouve.
+
+00:02:08.204 --> 00:02:10.720
+Le premier côté, c'est le navigateur.
+
+00:02:10.720 --> 00:02:14.600
+Ton test s'exécute là, dans la même fenêtre que l'application.
+
+00:02:14.600 --> 00:02:16.620
+Il est assis juste à côté d'elle.
+
+00:02:16.620 --> 00:02:18.940
+Il peut lire la page, le stockage local,
+
+00:02:18.940 --> 00:02:22.025
+et même les objets du site, sans intermédiaire.
+
+00:02:22.625 --> 00:02:26.680
+Le second côté, c'est ta machine, avec Node point J S,
+
+00:02:26.680 --> 00:02:30.640
+un programme qui exécute du JavaScript en dehors du navigateur.
+
+00:02:30.640 --> 00:02:34.875
+C'est lui qui lance le navigateur, lit les fichiers et parle à la base de données.
+
+00:02:35.475 --> 00:02:38.660
+Entre les deux, Cypress transporte des messages.
+
+00:02:38.660 --> 00:02:41.620
+Quand ton test a besoin d'un fichier ou d'une base,
+
+00:02:41.620 --> 00:02:45.060
+il envoie une demande à Node, et il attend la réponse.
+
+00:02:45.060 --> 00:02:47.955
+On utilisera pour cela une commande spéciale,
+
+00:02:47.955 --> 00:02:49.252
+nommée cy point task.
+
+00:02:50.252 --> 00:02:52.440
+Retiens bien cette répartition.
+
+00:02:52.440 --> 00:02:55.600
+Dans le navigateur, tu fais tout ce qu'un utilisateur ferait,
+
+00:02:55.600 --> 00:02:58.380
+et un peu plus : tu lis la page, tu cliques,
+
+00:02:58.380 --> 00:03:00.260
+tu regardes les appels réseau.
+
+00:03:00.260 --> 00:03:04.260
+En revanche, un navigateur n'a pas le droit d'ouvrir un fichier de ton disque.
+
+00:03:04.260 --> 00:03:08.132
+C'est une règle de sécurité, et ton test la subit aussi.
+
+00:03:08.732 --> 00:03:11.040
+Du côté Node, c'est l'inverse.
+
+00:03:11.040 --> 00:03:13.640
+Tu peux lire un fichier, vider une table de test,
+
+00:03:13.640 --> 00:03:16.220
+ou garder un mot de passe loin de la page.
+
+00:03:16.220 --> 00:03:17.720
+Mais tu ne vois pas l'écran.
+
+00:03:17.720 --> 00:03:20.640
+Si un jour une erreur te surprend, demande-toi d'abord :
+
+00:03:20.640 --> 00:03:22.759
+ma ligne s'exécute de quel côté ?
+
+00:03:23.759 --> 00:03:26.300
+Voici une vraie capture de Cypress.
+
+00:03:26.300 --> 00:03:27.990
+L'écran est coupé en deux parties.
+
+00:03:28.590 --> 00:03:32.203
+À gauche, le journal. Chaque ligne est une commande de ton test,
+
+00:03:32.203 --> 00:03:36.320
+numérotée, dans l'ordre. On lit : ouvrir la page des produits,
+
+00:03:36.320 --> 00:03:39.540
+trouver quatre produits, taper quatre lettres dans la recherche,
+
+00:03:39.540 --> 00:03:42.420
+puis vérifier qu'il ne reste qu'un seul résultat.
+
+00:03:42.420 --> 00:03:45.098
+Les étiquettes vertes sont des vérifications réussies.
+
+00:03:45.698 --> 00:03:47.980
+À droite, l'application elle-même.
+
+00:03:47.980 --> 00:03:50.640
+Ce n'est pas une image : c'est le vrai site.
+
+00:03:50.640 --> 00:03:53.740
+Dans le mode interactif, tu survoles une ligne du journal,
+
+00:03:53.740 --> 00:03:56.680
+et la page revient à cet instant précis.
+
+00:03:56.680 --> 00:03:59.640
+Tu vois donc ce que Cypress voyait au moment du clic.
+
+00:04:00.240 --> 00:04:02.420
+Regarde aussi cette ligne en italique,
+
+00:04:02.420 --> 00:04:06.880
+à gauche. C'est un appel réseau : la page a demandé la liste des produits,
+
+00:04:06.880 --> 00:04:11.104
+et le serveur a répondu deux cents, c'est-à-dire que tout va bien.
+
+00:04:11.104 --> 00:04:14.345
+Actions, vérifications et réseau sont au même endroit.
+
+00:04:15.345 --> 00:04:18.440
+Et voici le code qui produit ce genre de journal.
+
+00:04:18.440 --> 00:04:21.325
+Il est court, et il se lit presque comme du français.
+
+00:04:21.925 --> 00:04:24.580
+La première ligne donne un titre au test.
+
+00:04:24.580 --> 00:04:26.740
+Le mot « it » déclare un test.
+
+00:04:26.740 --> 00:04:29.815
+Le titre dit le résultat attendu, pas la technique.
+
+00:04:30.415 --> 00:04:33.080
+Ensuite, on ouvre la page des produits.
+
+00:04:33.080 --> 00:04:36.260
+Toutes les commandes de Cypress commencent par les deux lettres C Y,
+
+00:04:36.260 --> 00:04:37.562
+suivies d'un point.
+
+00:04:38.162 --> 00:04:41.260
+On cherche un bouton qui porte le nom « Ajouter Clavier »,
+
+00:04:41.260 --> 00:04:44.680
+et on clique. On décrit ce que l'utilisateur voit,
+
+00:04:44.680 --> 00:04:46.905
+pas la structure interne de la page.
+
+00:04:47.505 --> 00:04:50.880
+Enfin, on vérifie. Le compteur doit afficher un.
+
+00:04:50.880 --> 00:04:52.560
+Le mot « should » veut dire « doit ».
+
+00:04:52.560 --> 00:04:54.680
+Si ce n'est pas vrai après quelques secondes,
+
+00:04:54.680 --> 00:04:57.711
+le test échoue. Préparer, agir, vérifier :
+
+00:04:57.711 --> 00:04:59.683
+tous tes tests suivront ce rythme.
+
+00:05:00.683 --> 00:05:03.180
+Suivons un lancement, du début à la fin.
+
+00:05:03.180 --> 00:05:05.495
+Tu tapes une commande dans ton terminal.
+
+00:05:06.094 --> 00:05:09.860
+Node lit d'abord ta configuration : quelle adresse tester,
+
+00:05:09.860 --> 00:05:13.300
+quel navigateur ouvrir, où sont les fichiers de test.
+
+00:05:13.300 --> 00:05:16.820
+Puis il ouvre le navigateur, avec un profil neuf.
+
+00:05:16.820 --> 00:05:20.308
+Tes favoris et tes mots de passe personnels ne sont pas utilisés.
+
+00:05:20.908 --> 00:05:23.620
+Le test est chargé dans ce navigateur.
+
+00:05:23.620 --> 00:05:26.600
+C'est lui qui visite le site, clique et vérifie.
+
+00:05:26.600 --> 00:05:29.780
+À la fin de chaque fichier, les résultats remontent vers Node,
+
+00:05:29.780 --> 00:05:32.620
+avec une capture d'écran si un test a échoué.
+
+00:05:32.620 --> 00:05:36.047
+Et toi, tu reçois un bilan clair dans le terminal.
+
+00:05:37.047 --> 00:05:40.480
+Un bon ingénieur connaît aussi les défauts de son outil.
+
+00:05:40.480 --> 00:05:42.601
+Regardons les deux colonnes ensemble.
+
+00:05:43.201 --> 00:05:46.820
+Le journal visuel est excellent pour comprendre.
+
+00:05:46.820 --> 00:05:50.240
+Mais Cypress ne pilote qu'un seul navigateur à la fois.
+
+00:05:50.240 --> 00:05:54.005
+Tester une messagerie entre deux personnes demande donc une astuce.
+
+00:05:54.606 --> 00:05:57.000
+Les lectures sont réessayées toutes seules,
+
+00:05:57.000 --> 00:05:59.160
+ce qui évite beaucoup de pauses inutiles.
+
+00:05:59.160 --> 00:06:02.380
+En échange, les commandes ont leurs propres règles,
+
+00:06:02.380 --> 00:06:04.136
+qu'on verra au module quatre.
+
+00:06:04.736 --> 00:06:07.980
+Simuler une réponse du serveur prend une ligne.
+
+00:06:07.980 --> 00:06:10.540
+Par contre, les messages en temps réel,
+
+00:06:10.540 --> 00:06:13.740
+qu'on appelle WebSocket, ne sont pas interceptés,
+
+00:06:13.740 --> 00:06:18.758
+et un formulaire de paiement affiché depuis un autre site reste difficile à atteindre.
+
+00:06:19.358 --> 00:06:22.420
+Enfin, tu écris en JavaScript ou en TypeScript,
+
+00:06:22.420 --> 00:06:26.800
+rien d'autre. Si ton équipe ne travaille qu'en Java ou en Python,
+
+00:06:26.800 --> 00:06:28.692
+pose-toi la question avant de choisir.
+
+00:06:29.692 --> 00:06:32.260
+On te demandera souvent, en entretien,
+
+00:06:32.260 --> 00:06:34.960
+la différence avec Selenium ou Playwright.
+
+00:06:34.960 --> 00:06:36.839
+La réponse tient en une image.
+
+00:06:37.439 --> 00:06:40.280
+Cypress est à l'intérieur du navigateur,
+
+00:06:40.280 --> 00:06:43.060
+comme un passager assis à côté du conducteur.
+
+00:06:43.060 --> 00:06:44.920
+Il voit tout, tout de suite.
+
+00:06:44.920 --> 00:06:46.944
+C'est ce qui rend son retour si clair.
+
+00:06:47.544 --> 00:06:50.120
+Selenium et Playwright sont à l'extérieur,
+
+00:06:50.120 --> 00:06:54.400
+avec une télécommande. Ils peuvent donc piloter plusieurs onglets,
+
+00:06:54.400 --> 00:06:57.780
+plusieurs utilisateurs, et s'écrivent dans plusieurs langages.
+
+00:06:57.780 --> 00:07:00.040
+Aucun n'est meilleur dans l'absolu.
+
+00:07:00.040 --> 00:07:03.045
+La bonne question est : de quoi mon produit a-t-il besoin ?
+
+00:07:04.045 --> 00:07:07.660
+Dernière question de fond : que faut-il tester avec Cypress ?
+
+00:07:07.660 --> 00:07:10.120
+Pas tout. Lis ce schéma de haut en bas,
+
+00:07:10.120 --> 00:07:11.742
+du plus coûteux au moins coûteux.
+
+00:07:12.342 --> 00:07:14.500
+En haut, les tests de bout en bout.
+
+00:07:14.500 --> 00:07:17.720
+L'écran, le serveur et la base travaillent ensemble.
+
+00:07:17.720 --> 00:07:19.960
+Ils prouvent beaucoup, mais ils sont lents.
+
+00:07:19.960 --> 00:07:22.769
+Garde seulement les parcours vitaux : se connecter,
+
+00:07:22.769 --> 00:07:23.727
+commander, payer.
+
+00:07:24.327 --> 00:07:27.340
+Au milieu, deux niveaux où Cypress est très à l'aise.
+
+00:07:27.340 --> 00:07:31.640
+Un écran avec un réseau simulé, pour vérifier un message d'erreur.
+
+00:07:31.640 --> 00:07:34.568
+Et un composant seul, comme un bouton ou un champ.
+
+00:07:35.168 --> 00:07:37.300
+En bas, les règles de calcul.
+
+00:07:37.300 --> 00:07:40.489
+Une remise de dix pour cent a peut-être vingt cas limites.
+
+00:07:40.489 --> 00:07:44.260
+Teste-les avec un outil unitaire, en quelques millisecondes,
+
+00:07:44.260 --> 00:07:46.228
+pas en cliquant dans un navigateur.
+
+00:07:47.228 --> 00:07:50.540
+Pendant tout le cours, on teste le même petit site :
+
+00:07:50.540 --> 00:07:53.840
+la Boutique TP. Il est fourni avec les travaux pratiques,
+
+00:07:53.840 --> 00:07:57.759
+et il tourne sur ton ordinateur, sans connexion internet.
+
+00:07:58.359 --> 00:08:02.080
+Il vend quatre produits, avec un prix et un bouton chacun.
+
+00:08:02.080 --> 00:08:05.980
+Le dernier, le casque, est épuisé, donc son bouton est gris.
+
+00:08:05.980 --> 00:08:09.955
+C'est volontaire : un site d'entraînement doit contenir des cas particuliers.
+
+00:08:10.555 --> 00:08:13.800
+Quand on ajoute un produit, un message vert apparaît,
+
+00:08:13.800 --> 00:08:16.240
+et le compteur du menu augmente.
+
+00:08:16.240 --> 00:08:19.720
+La liste arrive après environ quatre dixièmes de seconde,
+
+00:08:19.720 --> 00:08:22.117
+exprès, comme sur un vrai site un peu lent.
+
+00:08:23.117 --> 00:08:25.120
+Petite question pour vérifier.
+
+00:08:25.120 --> 00:08:28.760
+Ton test doit vider une table de la base de données avant de commencer.
+
+00:08:28.760 --> 00:08:30.840
+Où ce code doit-il s'exécuter ?
+
+00:08:30.840 --> 00:08:34.000
+Réponse A, dans le navigateur, avec cy point get.
+
+00:08:34.000 --> 00:08:37.200
+Réponse B, du côté Node, avec cy point task.
+
+00:08:37.200 --> 00:08:39.477
+Réponse C, dans l'application elle-même.
+
+00:08:40.077 --> 00:08:43.490
+Repense au schéma des deux côtés, et choisis ta réponse.
+
+00:08:50.090 --> 00:08:54.580
+C'est la réponse B. Un navigateur ne peut pas ouvrir une base de données.
+
+00:08:54.580 --> 00:08:57.780
+Le test envoie une demande à Node, qui fait le travail.
+
+00:08:57.780 --> 00:09:02.660
+La réponse A est fausse, car cy point get cherche seulement un élément dans la page.
+
+00:09:02.660 --> 00:09:08.218
+La réponse C aussi : on n'ajoute pas une porte dangereuse dans l'application juste pour un test.
+
+00:09:09.218 --> 00:09:11.660
+Voici ton premier exercice.
+
+00:09:11.660 --> 00:09:15.980
+Pour chacun de ces quatre besoins, dis si le travail se fait dans le navigateur,
+
+00:09:15.980 --> 00:09:19.613
+du côté Node, ou s'il vaut mieux un autre outil que Cypress.
+
+00:09:20.213 --> 00:09:23.340
+Mets la vidéo en pause, note tes quatre réponses,
+
+00:09:23.340 --> 00:09:24.939
+puis reviens voir la correction.
+
+00:09:29.939 --> 00:09:33.620
+Correction. Le stockage local appartient au navigateur,
+
+00:09:33.620 --> 00:09:35.940
+donc le test le lit directement.
+
+00:09:35.940 --> 00:09:39.414
+Le fichier Excel est sur le disque : c'est une tâche Node.
+
+00:09:40.014 --> 00:09:42.380
+Le bouton désactivé se voit à l'écran,
+
+00:09:42.380 --> 00:09:44.880
+donc navigateur. Et les vingt calculs ?
+
+00:09:44.880 --> 00:09:47.960
+Le piège était là. On peut le faire avec Cypress,
+
+00:09:47.960 --> 00:09:51.340
+mais ce serait lent. Un test unitaire est le bon choix.
+
+00:09:51.340 --> 00:09:55.958
+Savoir dire non à son outil préféré, c'est déjà raisonner comme un professionnel.
+
+00:09:56.958 --> 00:09:59.437
+Résumons ce premier module en quatre idées.
+
+00:10:00.037 --> 00:10:04.520
+Un, ton test vit dans le navigateur, juste à côté de l'application.
+
+00:10:04.520 --> 00:10:07.522
+C'est ce qui explique les forces et les limites de l'outil.
+
+00:10:08.122 --> 00:10:09.960
+Deux, tout ce qui touche aux fichiers,
+
+00:10:09.960 --> 00:10:12.027
+à la base ou aux secrets passe par Node.
+
+00:10:12.627 --> 00:10:14.814
+Trois, le journal est ton meilleur ami.
+
+00:10:14.814 --> 00:10:17.820
+Prends l'habitude de le lire, même quand tout est vert.
+
+00:10:18.420 --> 00:10:20.780
+Quatre, on garde peu de parcours complets,
+
+00:10:20.780 --> 00:10:24.020
+et on descend le reste vers des tests plus petits.
+
+00:10:24.020 --> 00:10:27.000
+Dans le prochain module, on passe à la pratique :
+
+00:10:27.000 --> 00:10:29.240
+installation de Cypress, premier test,
+
+00:10:29.240 --> 00:10:31.178
+et premières pannes à résoudre.

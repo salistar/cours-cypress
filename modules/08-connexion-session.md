@@ -94,13 +94,13 @@ Test suivant : l'étiquette devient « restored »
 === schema | Créer, restaurer ou recommencer
 ```mermaid
 flowchart LR
-  A["cy.session, identifiant"] --> B{"Déjà en mémoire ?"}
-  B -->|non| C["Se connecter"]
-  B -->|oui| D["Restaurer les cookies"]
-  C --> E{"validate réussit ?"}
-  D --> F{"validate réussit ?"}
-  E -->|oui| G["Page blanche, puis visit"]
-  E -->|non| X["Le test échoue"]
+  A["cy.session,<br/>identifiant"] --> B["Déjà en<br/>mémoire ?"]
+  B -->|non| C["Se<br/>connecter"]
+  B -->|oui| D["Restaurer<br/>les cookies"]
+  C --> E["validate<br/>réussit ?"]
+  D --> F["validate<br/>réussit ?"]
+  E -->|oui| G["Page blanche,<br/>puis visit"]
+  E -->|non| X["Le test<br/>échoue"]
   F -->|oui| G
   F -->|non| C
 ```
